@@ -42,13 +42,13 @@ class SiteController extends Controller
     public function actionLogin()
     {
         if (!Yii::$app->user->isGuest) {
-            return $this->redirect(['admin/carrera']);
+            return $this->redirect(['admin/index']);
         }
 
         $model = new LoginForm();
 
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->redirect(['admin/carrera']);
+            return $this->redirect(['admin/index']);
         }
 
         $model->password = '';

@@ -29,24 +29,6 @@ $quitar = [];
     <div class="col-md-6"><?= $form->field($model, 'whatsapp') ?></div>
     <div class="col-md-6"><?= $form->field($model, 'email') ?></div>
 </div>
-<?= $form->field($model, 'estilo')->dropDownList(array_map(static fn ($e) => $e[0], Carrera::ESTILOS))->hint('Al cambiar el estilo se proponen sus colores; después podés ajustarlos.') ?>
-<?= $form->field($model, 'rayos')->checkbox() ?>
-<?php
-$paletas = json_encode(array_map(static fn ($e) => array_slice($e, 1), Carrera::ESTILOS));
-$this->registerJs("
-    document.getElementById('carrera-estilo').addEventListener('change', function () {
-        var c = {$paletas}[this.value];
-        ['color_principal', 'color_acento', 'color_fondo'].forEach(function (n, i) {
-            document.getElementById('carrera-' + n).value = c[i];
-        });
-    });
-");
-?>
-<div class="row">
-    <?php foreach (['color_principal', 'color_acento', 'color_fondo'] as $color): ?>
-        <div class="col-4"><?= $form->field($model, $color)->input('color', ['class' => 'form-control form-control-color']) ?></div>
-    <?php endforeach ?>
-</div>
 <?php foreach (Carrera::ARCHIVOS as $campo => $ancho): ?>
     <div class="mb-3">
         <label class="form-label" for="<?= $campo ?>"><?= Html::encode($model->getAttributeLabel($campo)) ?></label>
