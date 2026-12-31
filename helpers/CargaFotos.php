@@ -8,7 +8,7 @@ use app\models\Foto;
 
 /**
  * Carga en lote las fotos de una carpeta según su fotos.json. No pisa lo que ya
- * está puesto desde el panel y se puede correr más de una vez.
+ * está puesto desde el panel (sí reemplaza lo que puso una carga anterior) y se puede correr más de una vez.
  */
 class CargaFotos
 {
@@ -35,21 +35,29 @@ class CargaFotos
         };
 
         $puestas = 0;
+        $poner = static function ($model, string $campo, string $foto) use ($copiar, $uploads, &$puestas): void {
+            $anterior = (string) $model->$campo;
+
+            if (($anterior === '' || str_starts_with($anterior, 'carga-')) && ($archivo = $copiar($foto)) && $archivo !== $anterior) {
+                $model->updateAttributes([$campo => $archivo]);
+                $puestas++;
+
+                if ($anterior !== '') {
+                    @unlink("$uploads/$anterior");
+                }
+            }
+        };
         $carrera = Carrera::actual();
 
         foreach (['logo', 'portada', 'imagen_territorio'] as $campo) {
-            if (!$carrera->$campo && isset($lista[$campo]) && ($archivo = $copiar($lista[$campo]))) {
-                $carrera->updateAttributes([$campo => $archivo]);
-                $puestas++;
+            if (isset($lista[$campo])) {
+                $poner($carrera, $campo, $lista[$campo]);
             }
         }
 
         foreach ($lista['distancias'] ?? [] as $nombre => $foto) {
-            $distancia = Distancia::findOne(['nombre' => $nombre]);
-
-            if ($distancia && !$distancia->foto && ($archivo = $copiar($foto))) {
-                $distancia->updateAttributes(['foto' => $archivo]);
-                $puestas++;
+            if ($distancia = Distancia::findOne(['nombre' => $nombre])) {
+                $poner($distancia, 'foto', $foto);
             }
         }
 

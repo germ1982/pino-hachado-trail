@@ -132,3 +132,6 @@ footer a:not(.boton) { color: var(--fondo); }
 .portada .logo, .marca img { border-radius: 50%; }
 .portada .logo { max-height: 130px; }
 .galeria img { aspect-ratio: 4 / 5; }
+
+.firma { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.15); font-weight: 600; font-size: .95rem; }
+.firma a { text-decoration: none; }

@@ -162,6 +162,7 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
             <?php endforeach ?>
         </p>
         <p class="chico-texto"><?= Html::encode($carrera->nombre) ?> · <?= Html::a('Administrar', ['site/login']) ?></p>
+        <p class="firma"><?= Html::a('&copy; G.E.R.M. Servicios En Informatica ' . date('Y'), 'https://germ1982.github.io/germweb/', ['target' => '_blank', 'rel' => 'noopener']) ?></p>
     </div>
 </footer>
 
