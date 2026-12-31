@@ -43,9 +43,16 @@ class MantenimientoController extends Controller
     public function actionActualizar(string $clave = '')
     {
         $this->exigirClave($clave);
-        require_once Yii::getAlias('@app/migrations/m261231_000002_crear_inscripto.php');
-        ob_start(); // la migración informa por pantalla lo que va haciendo
-        $ok = (new \m261231_000002_crear_inscripto())->up() !== false;
+        $ok = true;
+        ob_start(); // las migraciones informan por pantalla lo que van haciendo
+
+        // Cada una se fija si ya está aplicada, así que se pueden correr todas.
+        foreach (array_slice(glob(Yii::getAlias('@app/migrations/m*.php')), 1) as $archivo) {
+            require_once $archivo;
+            $clase = basename($archivo, '.php');
+            $ok = $ok && (new $clase())->up() !== false;
+        }
+
         ob_end_clean();
 
         return $ok ? 'Base actualizada.' : 'No se pudo actualizar la base.';

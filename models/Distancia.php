@@ -20,6 +20,8 @@ class Distancia extends ActiveRecord
             [['descripcion'], 'string'],
             [['desnivel'], 'integer', 'min' => 0],
             [['hora_largada'], 'match', 'pattern' => '/^([01]\d|2[0-3]):[0-5]\d$/'],
+            [['precio'], 'default', 'value' => null],
+            [['precio'], 'number', 'min' => 0, 'max' => 9999999999],
             [['orden'], 'default', 'value' => 0],
             [['orden'], 'integer'],
         ];
@@ -33,6 +35,7 @@ class Distancia extends ActiveRecord
             'descripcion' => 'Descripción',
             'desnivel' => 'Desnivel positivo (metros)',
             'hora_largada' => 'Hora de largada',
+            'precio' => 'Precio de la inscripción ($, solo se ve en el panel)',
             'orden' => 'Orden',
             'foto' => 'Foto del recorrido',
             'mapa' => 'Mapa o altimetría',
