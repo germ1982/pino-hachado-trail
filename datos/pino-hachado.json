@@ -2,9 +2,9 @@
   "carrera": {
     "nombre": "Pino Hachado Trail",
     "estilo": "sendero",
-    "color_principal": "#2b3a24",
-    "color_acento": "#d9622b",
-    "color_fondo": "#f4efe3",
+    "color_principal": "#2f2c24",
+    "color_acento": "#b35f2a",
+    "color_fondo": "#ece3d0",
     "lema": "La montaña te está esperando",
     "descripcion": "Araucarias milenarias, senderos de montaña y piedra volcánica. Tres distancias para descubrir un mismo territorio.",
     "fecha": "2027-01-10",
