@@ -34,6 +34,7 @@ class SiteController extends Controller
             'secciones' => Seccion::find()->where(['visible' => 1])->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
             'fotos' => Foto::find()->where(['tipo' => 'galeria'])->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
             'banner' => Foto::find()->where(['tipo' => 'portada'])->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
+            'agrupaciones' => Foto::find()->where(['tipo' => 'agrupacion'])->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
             'sponsors' => Foto::find()->where(['tipo' => 'sponsor'])->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
         ]);
     }

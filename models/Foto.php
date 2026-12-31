@@ -6,7 +6,7 @@ use yii\db\ActiveRecord;
 
 class Foto extends ActiveRecord
 {
-    public const TIPOS = ['galeria' => 'Galería', 'portada' => 'Banner de portada', 'sponsor' => 'Sponsor'];
+    public const TIPOS = ['galeria' => 'Galería', 'portada' => 'Banner de portada', 'sponsor' => 'Sponsor', 'agrupacion' => 'Agrupación participante'];
 
     public function rules()
     {

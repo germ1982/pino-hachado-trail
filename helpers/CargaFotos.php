@@ -71,6 +71,15 @@ class CargaFotos
             }
         }
 
+        foreach ($lista['agrupaciones'] ?? [] as $orden => $grupo) {
+            $archivo = $copiar($grupo['archivo']);
+
+            if ($archivo && !Foto::find()->where(['tipo' => 'agrupacion', 'archivo' => $archivo])->exists()) {
+                $foto = new Foto(['tipo' => 'agrupacion', 'archivo' => $archivo, 'titulo' => $grupo['nombre'], 'orden' => $orden + 1]);
+                $puestas += $foto->save() ? 1 : 0;
+            }
+        }
+
         return "Fotos cargadas: $puestas.";
     }
 }

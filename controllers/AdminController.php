@@ -145,10 +145,10 @@ class AdminController extends Controller
 
             foreach (UploadedFile::getInstancesByName('fotos') as $archivo) {
                 $total++;
-                $nombre = isset(Foto::TIPOS[$tipo]) ? ArchivoHelper::guardar($archivo, ['sponsor' => 600, 'portada' => 1920][$tipo] ?? 1280) : null;
+                $nombre = isset(Foto::TIPOS[$tipo]) ? ArchivoHelper::guardar($archivo, ['sponsor' => 600, 'agrupacion' => 600, 'portada' => 1920][$tipo] ?? 1280) : null;
 
                 if ($nombre !== null) {
-                    $foto = new Foto(['tipo' => $tipo, 'archivo' => $nombre]);
+                    $foto = new Foto(['tipo' => $tipo, 'archivo' => $nombre, 'titulo' => trim((string) Yii::$app->request->post('titulo')) ?: null]);
                     $subidas += $foto->save() ? 1 : 0;
                 }
             }

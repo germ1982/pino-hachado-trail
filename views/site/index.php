@@ -6,6 +6,7 @@
 /** @var app\models\Seccion[] $secciones */
 /** @var app\models\Foto[] $fotos */
 /** @var app\models\Foto[] $sponsors */
+/** @var app\models\Foto[] $agrupaciones */
 /** @var app\models\Foto[] $banner */
 
 use app\helpers\ArchivoHelper;
@@ -136,6 +137,20 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
     <div class="galeria">
         <?php foreach ($fotos as $f): ?>
             <a href="<?= Html::encode(ArchivoHelper::url($f->archivo)) ?>" target="_blank"><img src="<?= Html::encode(ArchivoHelper::url($f->archivo)) ?>" alt="<?= Html::encode($f->titulo) ?>" loading="lazy"></a>
+        <?php endforeach ?>
+    </div>
+</section>
+<?php endif ?>
+
+<?php if ($agrupaciones): ?>
+<section class="contenedor">
+    <h2>Agrupaciones participantes</h2>
+    <div class="agrupaciones">
+        <?php foreach ($agrupaciones as $f): ?>
+            <figure>
+                <img src="<?= Html::encode(ArchivoHelper::url($f->archivo)) ?>" alt="" loading="lazy">
+                <?php if ($f->titulo): ?><figcaption><?= Html::encode($f->titulo) ?></figcaption><?php endif ?>
+            </figure>
         <?php endforeach ?>
     </div>
 </section>
