@@ -40,3 +40,9 @@ a { color: var(--acento); }
 .btn-neon-pill:hover .btn-neon-text { animation: none; background: none; color: var(--acento); }
 .btn-neon-icon i { animation-play-state: paused; }
 .btn-neon-pill:hover .btn-neon-icon i { animation-play-state: running; }
+
+/* Inscriptos */
+.table { --bs-table-bg: transparent; --bs-table-color: #e8e2d6; --bs-table-border-color: rgba(255,255,255,.15); }
+.resumen { min-width: 110px; padding: .5rem .9rem; text-align: center; border: 1px solid color-mix(in srgb, var(--acento) 40%, transparent); border-radius: 12px; background: rgba(255,255,255,.05); }
+.resumen b { display: block; font-size: 1.4rem; }
+.resumen small { opacity: .7; }
