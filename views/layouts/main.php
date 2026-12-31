@@ -3,10 +3,24 @@
 /** @var yii\web\View $this */
 /** @var string $content */
 
+use app\helpers\IconoHelper;
+use app\models\Carrera;
 use yii\bootstrap5\BootstrapPluginAsset;
 use yii\helpers\Html;
 
 BootstrapPluginAsset::register($this);
+$carrera = Carrera::actual();
+$css = Yii::getAlias('@web/css/panel.css') . '?v=' . filemtime(Yii::getAlias('@webroot/css/panel.css'));
+$menu = [
+    'index' => ['Panel', ['admin/index']],
+    'carrera' => ['Carrera', ['admin/carrera']],
+    'aspecto' => ['Aspecto', ['admin/aspecto']],
+    'distancia' => ['Distancias', ['admin/lista', 'tipo' => 'distancia']],
+    'seccion' => ['Info', ['admin/lista', 'tipo' => 'seccion']],
+    'fotos' => ['Fotos', ['admin/fotos']],
+    'usuarios' => ['Usuarios', ['admin/usuarios']],
+];
+$activo = Yii::$app->request->get('tipo', Yii::$app->controller->action->id);
 $this->beginPage();
 ?>
 <!DOCTYPE html>
@@ -15,24 +29,24 @@ $this->beginPage();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?= Html::csrfMetaTags() ?>
-    <link rel="icon" href="<?= Html::encode(\app\helpers\IconoHelper::url(\app\models\Carrera::actual()->logo)) ?>">
-    <title><?= Html::encode($this->title) ?></title>
+    <link rel="icon" href="<?= Html::encode(IconoHelper::url($carrera->logo)) ?>">
+    <title><?= Html::encode($this->title . ' · ' . $carrera->nombre) ?></title>
     <?php $this->head() ?>
+    <link rel="stylesheet" href="<?= Html::encode($css) ?>">
+    <style>:root { --principal: <?= Html::encode($carrera->color_principal) ?>; --acento: <?= Html::encode($carrera->color_acento) ?>; --fondo: <?= Html::encode($carrera->color_fondo) ?>; }</style>
 </head>
-<body class="bg-light">
+<body>
 <?php $this->beginBody() ?>
-<nav class="navbar navbar-dark bg-dark mb-4">
-    <div class="container gap-2 justify-content-start">
-        <?= Html::a('Ver la página', Yii::$app->homeUrl, ['class' => 'navbar-brand']) ?>
-        <?php if (!Yii::$app->user->isGuest): ?>
-            <?= Html::a('Carrera', ['admin/carrera'], ['class' => 'btn btn-outline-light btn-sm']) ?>
-            <?= Html::a('Distancias', ['admin/lista', 'tipo' => 'distancia'], ['class' => 'btn btn-outline-light btn-sm']) ?>
-            <?= Html::a('Info', ['admin/lista', 'tipo' => 'seccion'], ['class' => 'btn btn-outline-light btn-sm']) ?>
-            <?= Html::a('Fotos', ['admin/fotos'], ['class' => 'btn btn-outline-light btn-sm']) ?>
-            <?= Html::a('Usuarios', ['admin/usuarios'], ['class' => 'btn btn-outline-light btn-sm']) ?>
-            <?= Html::beginForm(['site/logout'], 'post', ['class' => 'ms-auto']) . Html::submitButton('Salir', ['class' => 'btn btn-link text-light']) . Html::endForm() ?>
-        <?php endif ?>
-    </div>
+<nav class="menu">
+    <?php if (!Yii::$app->user->isGuest): ?>
+        <?php foreach ($menu as $clave => [$texto, $ruta]): ?>
+            <?= Html::a($texto, $ruta, ['class' => $activo === $clave ? 'activo' : '']) ?>
+        <?php endforeach ?>
+    <?php endif ?>
+    <?= Html::a('Ver la página', Yii::$app->homeUrl, ['class' => 'ms-auto']) ?>
+    <?php if (!Yii::$app->user->isGuest): ?>
+        <?= Html::beginForm(['site/logout']) . Html::submitButton('Salir') . Html::endForm() ?>
+    <?php endif ?>
 </nav>
 <main class="container pb-5">
     <?php foreach (Yii::$app->session->getAllFlashes() as $tipo => $mensaje): ?>

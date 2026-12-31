@@ -27,6 +27,30 @@ class AdminController extends Controller
         ];
     }
 
+    public function actionIndex()
+    {
+        return $this->render('index', [
+            'carrera' => Carrera::actual(),
+            'distancias' => Distancia::find()->count(),
+            'secciones' => Seccion::find()->count(),
+            'fotos' => Foto::find()->count(),
+            'usuarios' => Usuario::find()->count(),
+        ]);
+    }
+
+    public function actionAspecto()
+    {
+        $model = Carrera::actual();
+
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Listo, la página ya usa el aspecto nuevo.');
+
+            return $this->refresh();
+        }
+
+        return $this->render('aspecto', ['model' => $model]);
+    }
+
     public function actionCarrera()
     {
         $model = Carrera::actual();

@@ -24,6 +24,31 @@ class Carrera extends ActiveRecord
         'atardecer' => ['Atardecer (cálido y redondeado)', '#3a1f4d', '#e8603c', '#fff4ec'],
     ];
 
+    /** Paletas listas: nombre => [principal, acento, fondo]. */
+    private const PALETAS_CLARAS = [
+        'Arena y óxido (logo Pino Hachado)' => ['#2f2c24', '#b35f2a', '#ece3d0'],
+        'Bosque' => ['#1f3322', '#5d8a2e', '#f1f3e8'],
+        'Lago' => ['#14323f', '#157f94', '#eaf3f2'],
+        'Atardecer' => ['#3a1f4d', '#e8603c', '#fff4ec'],
+        'Altura claro' => ['#1a1a1a', '#c62828', '#f1eeec'],
+        'Azul clásico' => ['#212529', '#0d6efd', '#f8f9fa'],
+    ];
+
+    private const PALETAS_OSCURAS = [
+        'Rojo Altura' => ['#101010', '#ff3333', '#1c1c1c'],
+        'Hielo' => ['#0f1216', '#29c4ff', '#1a1f26'],
+        'Fuego' => ['#14100d', '#ff7a1a', '#221b15'],
+        'Verde trail' => ['#0f130e', '#8fd14f', '#1b2119'],
+        'Amarillo energía' => ['#121212', '#ffd21f', '#1e1e1a'],
+        'Óxido nocturno' => ['#17150f', '#d67a3d', '#242017'],
+    ];
+
+    /** El estilo Neón es oscuro y usa sus propias paletas. */
+    public static function paletas(string $estilo): array
+    {
+        return $estilo === 'neon' ? self::PALETAS_OSCURAS : self::PALETAS_CLARAS;
+    }
+
     public static function actual(): self
     {
         return static::find()->orderBy('id')->one() ?? new self([
