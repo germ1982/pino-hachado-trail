@@ -8,6 +8,7 @@ use app\models\Carrera;
 use app\models\Distancia;
 use app\models\Foto;
 use app\models\Seccion;
+use app\models\Usuario;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
@@ -22,7 +23,7 @@ class AdminController extends Controller
     {
         return [
             'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['@']]]],
-            'verbs' => ['class' => VerbFilter::class, 'actions' => ['borrar' => ['post'], 'borrar-foto' => ['post'], 'quitar-archivo' => ['post']]],
+            'verbs' => ['class' => VerbFilter::class, 'actions' => ['borrar' => ['post'], 'borrar-foto' => ['post'], 'quitar-archivo' => ['post'], 'borrar-usuario' => ['post']]],
         ];
     }
 
@@ -168,6 +169,55 @@ class AdminController extends Controller
         $foto->delete();
 
         return $this->redirect(['fotos']);
+    }
+
+    public function actionUsuarios()
+    {
+        $request = Yii::$app->request;
+        $session = Yii::$app->session;
+
+        if ($request->isPost) {
+            $yo = Yii::$app->user->identity;
+            $clave = (string) $request->post('clave');
+
+            if (strlen($clave) < Usuario::MINIMO_CLAVE || $clave !== (string) $request->post('repetir')) {
+                $session->setFlash('danger', 'La clave nueva debe tener al menos ' . Usuario::MINIMO_CLAVE . ' caracteres y coincidir en los dos casilleros.');
+            } elseif ($request->post('accion') === 'clave') {
+                if (!Yii::$app->security->validatePassword((string) $request->post('actual'), $yo->password_hash)) {
+                    $session->setFlash('danger', 'La clave actual no es correcta.');
+                } else {
+                    $yo->ponerClave($clave);
+                    $yo->save(false);
+                    Yii::$app->user->switchIdentity($yo); // la clave nueva no cierra la sesión actual
+                    $session->setFlash('success', 'Tu clave se cambió.');
+                }
+            } else {
+                $nombre = trim((string) $request->post('username'));
+
+                if (!preg_match('/^[\w.@-]{3,60}$/', $nombre) || Usuario::findOne(['username' => $nombre])) {
+                    $session->setFlash('danger', 'Elegí un usuario que no exista, de 3 letras o más y sin espacios.');
+                } else {
+                    $nuevo = new Usuario(['username' => $nombre]);
+                    $nuevo->ponerClave($clave);
+                    $nuevo->save(false);
+                    $session->setFlash('success', "Usuario «{$nombre}» creado.");
+                }
+            }
+
+            return $this->refresh();
+        }
+
+        return $this->render('usuarios', ['usuarios' => Usuario::find()->orderBy('username')->all()]);
+    }
+
+    public function actionBorrarUsuario(int $id)
+    {
+        // El propio usuario no se puede borrar: así siempre queda alguien que pueda entrar.
+        if ($id !== (int) Yii::$app->user->id) {
+            $this->buscar(Usuario::class, $id)->delete();
+        }
+
+        return $this->redirect(['usuarios']);
     }
 
     private function clase(string $tipo): string

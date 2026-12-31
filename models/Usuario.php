@@ -7,6 +7,14 @@ use yii\web\IdentityInterface;
 
 class Usuario extends ActiveRecord implements IdentityInterface
 {
+    public const MINIMO_CLAVE = 8;
+
+    public function ponerClave(string $clave): void
+    {
+        $this->password_hash = \Yii::$app->security->generatePasswordHash($clave);
+        $this->auth_key = \Yii::$app->security->generateRandomString();
+    }
+
     public static function findIdentity($id)
     {
         return static::findOne($id);
