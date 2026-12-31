@@ -1,0 +1,48 @@
+<?php
+
+namespace app\controllers;
+
+use Yii;
+use yii\web\Controller;
+use yii\web\NotFoundHttpException;
+
+class MantenimientoController extends Controller
+{
+    /**
+     * Carga la base inicial que dejó deploy/publicar.php. Pide la clave del .env
+     * y solo actúa si la base está vacía: nunca pisa datos del sitio.
+     */
+    public function actionInstalar(string $clave = '')
+    {
+        $env = parse_ini_file(Yii::getAlias('@app/.env'));
+
+        if (empty($env['MANTENIMIENTO_CLAVE']) || !hash_equals($env['MANTENIMIENTO_CLAVE'], $clave)) {
+            throw new NotFoundHttpException('No existe.');
+        }
+
+        $archivo = Yii::getAlias('@app/runtime/instalar.sql');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->set('Content-Type', 'text/plain; charset=utf-8');
+
+        if (Yii::$app->db->getTableSchema('carrera', true) !== null) {
+            @unlink($archivo);
+
+            return 'La base ya estaba instalada: no se cambió nada.';
+        }
+
+        if (!is_file($archivo)) {
+            return 'Falta el archivo de la base. Volvé a publicar.';
+        }
+
+        Yii::$app->db->open();
+        $resultado = Yii::$app->db->pdo->query(file_get_contents($archivo));
+
+        while ($resultado->nextRowset()) {
+            // cada vuelta ejecuta la sentencia siguiente y avisa si falla
+        }
+
+        unlink($archivo);
+
+        return 'Base instalada.';
+    }
+}

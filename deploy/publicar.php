@@ -9,6 +9,7 @@
  * - Los datos del sitio están en deploy/sitios.ini (no va al repositorio).
  * - Sube también vendor/ (correr antes: composer install --no-dev).
  * - Si el sitio no tiene .env lo arma; si lo tiene, no lo toca.
+ * - La primera vez sube una copia de la base local y muestra el link que la instala.
  * - Nunca toca las fotos cargadas desde el sitio (web/uploads).
  */
 
@@ -66,7 +67,7 @@ if ($simular) {
     exit(0);
 }
 
-foreach (['ftp_host', 'ftp_usuario', 'ftp_clave', 'ftp_carpeta', 'db_host', 'db_nombre', 'db_usuario', 'db_clave'] as $campo) {
+foreach (['url', 'ftp_host', 'ftp_usuario', 'ftp_clave', 'ftp_carpeta', 'db_host', 'db_nombre', 'db_usuario', 'db_clave'] as $campo) {
     empty($s[$campo]) && salir("Falta completar «{$campo}» en deploy/sitios.ini.");
 }
 
@@ -136,10 +137,12 @@ crearCarpetas($ftp, $base . 'web/assets');
 
 if (@ftp_size($ftp, $base . '.env') < 0) {
     $env = '';
+    $mantenimiento = bin2hex(random_bytes(16));
 
     foreach ([
         'DB_HOST' => $s['db_host'], 'DB_NAME' => $s['db_nombre'], 'DB_USERNAME' => $s['db_usuario'],
         'DB_PASSWORD' => $s['db_clave'], 'DB_CHARSET' => 'utf8mb4', 'COOKIE_KEY' => bin2hex(random_bytes(24)),
+        'MANTENIMIENTO_CLAVE' => $mantenimiento,
     ] as $clave => $valor) {
         $env .= "$clave = \"$valor\"\n";
     }
@@ -150,6 +153,29 @@ if (@ftp_size($ftp, $base . '.env') < 0) {
     unlink($tmp);
     $ok || salir('No se pudo crear el .env del sitio.');
     echo "Se creó el .env del sitio.\n";
+
+    // Copia de la base local para instalar en el hosting (runtime/ no se puede abrir desde la web).
+    $local = parse_ini_file(RAIZ . '/.env');
+    $sql = tempnam(sys_get_temp_dir(), 'sql');
+    putenv('MYSQL_PWD=' . $local['DB_PASSWORD']);
+    $mysqldump = is_file('C:/xampp/mysql/bin/mysqldump.exe') ? 'C:/xampp/mysql/bin/mysqldump.exe' : 'mysqldump';
+    exec(sprintf(
+        '%s -h%s -u%s --default-character-set=utf8mb4 --result-file=%s %s',
+        $mysqldump, escapeshellarg($local['DB_HOST']), escapeshellarg($local['DB_USERNAME']),
+        escapeshellarg($sql), escapeshellarg($local['DB_NAME'])
+    ), $salida, $error);
+    $ok = $error === 0 && subir($ftp, $s, $sql, $base . 'runtime/instalar.sql');
+    unlink($sql);
+    $ok || salir('No se pudo copiar la base. ¿Está encendido MySQL en tu PC?');
+}
+
+// El link para instalar la base: InfinityFree no deja que lo abra un programa.
+if (@ftp_size($ftp, $base . 'runtime/instalar.sql') >= 0) {
+    $tmp = tempnam(sys_get_temp_dir(), 'env');
+    ftp_get($ftp, $tmp, $base . '.env', FTP_BINARY);
+    $remoto = parse_ini_file($tmp);
+    unlink($tmp);
+    echo "Para instalar la base, abrí en el navegador:\n  {$s['url']}?r=mantenimiento/instalar&clave={$remoto['MANTENIMIENTO_CLAVE']}\n";
 }
 
 ftp_close($ftp);
