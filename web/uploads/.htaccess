@@ -2,3 +2,8 @@
 <FilesMatch "\.(php\d?|phtml|phar|cgi|pl)$">
     Require all denied
 </FilesMatch>
+
+# El GPX se descarga, nunca se abre como página.
+<FilesMatch "\.gpx$">
+    ForceType application/octet-stream
+</FilesMatch>

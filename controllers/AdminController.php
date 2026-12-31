@@ -139,8 +139,33 @@ class AdminController extends Controller
                 $model->$campo = $nombre;
             }
 
+            $gpx = $model instanceof Distancia ? UploadedFile::getInstanceByName('gpx') : null;
+
+            if ($gpx !== null) {
+                $nombre = ArchivoHelper::guardarGpx($gpx);
+
+                if ($nombre === null) {
+                    Yii::$app->session->setFlash('warning', 'No se pudo subir el GPX: tiene que ser un archivo .gpx.');
+                } else {
+                    $viejos[] = $model->gpx;
+                    $model->gpx = $nombre;
+                }
+            }
+
             $model->save(false);
             array_map([ArchivoHelper::class, 'borrar'], $viejos);
+
+            foreach ($model instanceof Distancia ? UploadedFile::getInstancesByName('recorrido') : [] as $archivo) {
+                $nombre = ArchivoHelper::guardar($archivo, 1280);
+
+                if ($nombre === null) {
+                    Yii::$app->session->setFlash('warning', 'Alguna foto del circuito no se pudo subir. Usá JPG, PNG o WEBP de hasta 12 MB.');
+                    continue;
+                }
+
+                (new Foto(['tipo' => 'recorrido', 'archivo' => $nombre, 'distancia_id' => $model->id]))->save(false);
+            }
+
             Yii::$app->session->setFlash('success', 'Guardado.');
 
             return $this->redirect(['lista', 'tipo' => $tipo]);
@@ -152,6 +177,15 @@ class AdminController extends Controller
     public function actionBorrar(string $tipo, int $id)
     {
         $model = $this->buscar($this->clase($tipo), $id);
+
+        if ($model instanceof Distancia) {
+            ArchivoHelper::borrar($model->gpx);
+
+            foreach ($model->fotos as $foto) {
+                ArchivoHelper::borrar($foto->archivo);
+            }
+        }
+
         $model->delete();
 
         foreach ($model instanceof Distancia ? array_keys(Distancia::ARCHIVOS) : [] as $campo) {
@@ -183,7 +217,7 @@ class AdminController extends Controller
             return $this->refresh();
         }
 
-        return $this->render('fotos', ['fotos' => Foto::find()->orderBy(['tipo' => SORT_ASC, 'orden' => SORT_ASC, 'id' => SORT_ASC])->all()]);
+        return $this->render('fotos', ['fotos' => Foto::find()->where(['distancia_id' => null])->orderBy(['tipo' => SORT_ASC, 'orden' => SORT_ASC, 'id' => SORT_ASC])->all()]);
     }
 
     public function actionBorrarFoto(int $id)
@@ -192,7 +226,7 @@ class AdminController extends Controller
         ArchivoHelper::borrar($foto->archivo);
         $foto->delete();
 
-        return $this->redirect(['fotos']);
+        return $this->redirect($foto->distancia_id ? ['editar', 'tipo' => 'distancia', 'id' => $foto->distancia_id] : ['fotos']);
     }
 
     public function actionUsuarios()

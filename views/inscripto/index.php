@@ -15,7 +15,8 @@ $resumen = [
 ];
 
 foreach ($distancias as $d) {
-    $resumen[$d->nombre] = count(array_filter($todas, static fn ($c) => (int) $c['inscripcion']->distancia_id === (int) $d->id));
+    $cantidad = count(array_filter($todas, static fn ($c) => (int) $c['inscripcion']->distancia_id === (int) $d->id));
+    $resumen[$d->nombre] = $d->cupo ? "$cantidad / {$d->cupo}" : $cantidad;
 }
 ?>
 <h1 class="titulo-panel h2 text-center mb-3">Inscriptos</h1>

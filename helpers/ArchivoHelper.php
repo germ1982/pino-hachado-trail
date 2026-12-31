@@ -44,6 +44,19 @@ class ArchivoHelper
         return $nombre;
     }
 
+    /** Guarda un recorrido GPX. Devuelve el nombre, o null si no lo es. */
+    public static function guardarGpx(UploadedFile $archivo): ?string
+    {
+        if ($archivo->error !== UPLOAD_ERR_OK || $archivo->size > self::MAX_BYTES || strtolower($archivo->extension) !== 'gpx'
+            || stripos((string) file_get_contents($archivo->tempName, false, null, 0, 2000), '<gpx') === false) {
+            return null;
+        }
+
+        $nombre = Yii::$app->security->generateRandomString(20) . '.gpx';
+
+        return $archivo->saveAs(Yii::getAlias('@webroot/uploads/') . $nombre) ? $nombre : null;
+    }
+
     public static function borrar(?string $nombre): void
     {
         if ($nombre) {

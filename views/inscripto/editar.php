@@ -59,6 +59,13 @@ $plata = static fn ($n) => '$ ' . number_format((float) $n, 0, ',', '.');
     <div class="col-md-6"><?= $form->field($inscripcion, 'precio')->input('number', ['min' => 0, 'step' => '0.01'])->hint('Vacío = el precio de la distancia.') ?></div>
     <div class="col-12"><?= $form->field($inscripcion, 'nota')->textInput(['placeholder' => 'Talle de remera, lo que haga falta']) ?></div>
 </div>
+<details class="mb-3">
+    <summary>Datos opcionales del corredor (emergencia, salud, dorsal, remera, kit)</summary>
+    <div class="mt-3">
+        <?= \app\helpers\Campos::formulario($form, $persona, \app\models\Persona::OPCIONALES) ?>
+        <?= \app\helpers\Campos::formulario($form, $inscripcion, \app\models\Inscripcion::OPCIONALES) ?>
+    </div>
+</details>
 <?= Html::submitButton('Guardar', ['class' => 'btn btn-acento']) ?>
 <?= Html::a('Volver a la lista', ['index'], ['class' => 'ms-3']) ?>
 <?php ActiveForm::end() ?>

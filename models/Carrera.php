@@ -60,9 +60,24 @@ class Carrera extends ActiveRecord
         ]);
     }
 
+    public const OPCIONALES = [
+        'cierre_inscripcion' => ['Cierre de inscripciones', 'fecha'],
+        'organizador' => ['Organiza', 'corto', 120],
+        'cronograma' => ['Cronograma (acreditación, charla técnica, largadas, premiación)', 'largo'],
+        'retiro_kits' => ['Retiro de kits (lugar, día y horario)', 'largo'],
+        'como_llegar' => ['Cómo llegar y estacionamiento', 'largo'],
+        'link_mapa' => ['Link del punto de encuentro en Google Maps', 'link'],
+        'alojamiento' => ['Alojamiento, camping y comida', 'largo'],
+        'servicios' => ['Asistencia médica, seguro y servicios', 'largo'],
+        'premios' => ['Premios y categorías', 'largo'],
+        'devoluciones' => ['Devoluciones, cambios y suspensión', 'largo'],
+        'link_resultados' => ['Link de resultados', 'link'],
+    ];
+
     public function rules()
     {
         return [
+            ...\app\helpers\Campos::reglas(self::OPCIONALES),
             [['nombre', 'color_principal', 'color_acento', 'color_fondo'], 'required'],
             [['nombre', 'lema', 'descripcion', 'lugar', 'link_inscripcion', 'instagram', 'facebook', 'whatsapp', 'email', 'territorio_titulo', 'territorio_texto'], 'trim'],
             [['fecha', 'hora', 'lema', 'descripcion', 'lugar', 'link_inscripcion', 'instagram', 'facebook', 'whatsapp', 'email', 'territorio_titulo', 'territorio_texto'], 'default', 'value' => null],
@@ -85,7 +100,7 @@ class Carrera extends ActiveRecord
 
     public function attributeLabels()
     {
-        return [
+        return \app\helpers\Campos::etiquetas(self::OPCIONALES) + [
             'nombre' => 'Nombre de la carrera',
             'estilo' => 'Estilo de la página',
             'rayos' => 'Efecto de rayos en la portada',

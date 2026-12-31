@@ -76,6 +76,7 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
             </div>
         <?php endif ?>
         <p><?= $inscribite() ?></p>
+        <?php if ($carrera->cierre_inscripcion): ?><p class="donde">Inscripciones hasta el <?= date('d/m/Y', strtotime($carrera->cierre_inscripcion)) ?></p><?php endif ?>
     </div>
 </section>
 
@@ -95,8 +96,38 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
                 <p><?= nl2br(Html::encode($d->descripcion)) ?></p>
                 <dl>
                     <?php if ($d->desnivel !== null): ?><div><dt>Desnivel</dt><dd>+<?= (int) $d->desnivel ?> m</dd></div><?php endif ?>
+                    <?php foreach (array_filter([
+                        'Recorrido' => $d->km ? str_replace('.', ',', (string) (float) $d->km) . ' km' : null,
+                        'Desnivel −' => $d->desnivel_negativo ? "−{$d->desnivel_negativo} m" : null,
+                        'Altura máx.' => $d->altura_maxima ? "{$d->altura_maxima} m" : null,
+                        'Dificultad' => $d->dificultad,
+                        'Tiempo límite' => $d->tiempo_limite,
+                        'Edad mínima' => $d->edad_minima ? "{$d->edad_minima} años" : null,
+                    ]) as $dato => $valor): ?>
+                        <div><dt><?= $dato ?></dt><dd><?= Html::encode($valor) ?></dd></div>
+                    <?php endforeach ?>
                     <div><dt>Largada</dt><dd><?= Html::encode($d->hora_largada ? $d->hora_largada . ' h' : 'A confirmar') ?></dd></div>
                 </dl>
+                <?php $extras = array_filter(['Largada y llegada' => $d->lugar_largada, 'Hidratación y asistencia' => $d->puestos, 'Material obligatorio' => $d->material, 'Premios' => $d->premios]); ?>
+                <?php if ($extras): ?>
+                    <details class="extra">
+                        <summary>Más sobre este recorrido</summary>
+                        <?php foreach ($extras as $titulo => $texto): ?><p><b class="rotulo"><?= $titulo ?></b><br><?= nl2br(Html::encode($texto)) ?></p><?php endforeach ?>
+                    </details>
+                <?php endif ?>
+                <?php if ($d->fotos): ?>
+                    <div class="circuito">
+                        <?php foreach ($d->fotos as $foto): ?>
+                            <a href="<?= Html::encode(ArchivoHelper::url($foto->archivo)) ?>" target="_blank"><img src="<?= Html::encode(ArchivoHelper::url($foto->archivo)) ?>" alt="Circuito <?= Html::encode($d->nombre) ?>" loading="lazy"></a>
+                        <?php endforeach ?>
+                    </div>
+                <?php endif ?>
+                <?php if ($d->link_recorrido || $d->gpx): ?>
+                    <p class="descargas">
+                        <?= $d->link_recorrido ? Html::a('Ver recorrido', $d->link_recorrido, ['target' => '_blank', 'rel' => 'noopener']) : '' ?>
+                        <?= $d->gpx ? Html::a('Bajar GPX', ArchivoHelper::url($d->gpx), ['download' => "recorrido-{$d->nombre}.gpx"]) : '' ?>
+                    </p>
+                <?php endif ?>
                 <?php if ($d->mapa): ?><p><?= Html::a('Ver mapa y altimetría', ArchivoHelper::url($d->mapa), ['class' => 'boton borde', 'target' => '_blank']) ?></p><?php endif ?>
             </article>
         <?php endforeach ?>
@@ -124,7 +155,20 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
             <p><?= $s->texto ? nl2br(Html::encode($s->texto)) : 'Próximamente.' ?></p>
         </details>
     <?php endforeach ?>
+    <?php foreach ([
+        'cronograma' => 'Cronograma', 'retiro_kits' => 'Retiro de kits', 'como_llegar' => 'Cómo llegar', 'alojamiento' => 'Alojamiento y comida',
+        'servicios' => 'Asistencia y seguro', 'premios' => 'Premios y categorías', 'devoluciones' => 'Devoluciones y suspensión',
+    ] as $campo => $titulo): ?>
+        <?php if ($carrera->$campo): ?>
+            <details>
+                <summary><?= $titulo ?></summary>
+                <p><?= nl2br(Html::encode($carrera->$campo)) ?></p>
+            </details>
+        <?php endif ?>
+    <?php endforeach ?>
     <p class="descargas">
+        <?= $carrera->link_mapa ? Html::a('Cómo llegar (mapa)', $carrera->link_mapa, ['class' => 'boton borde', 'target' => '_blank', 'rel' => 'noopener']) : '' ?>
+        <?= $carrera->link_resultados ? Html::a('Resultados', $carrera->link_resultados, ['class' => 'boton borde', 'target' => '_blank', 'rel' => 'noopener']) : '' ?>
         <?php foreach (['reglamento' => 'Reglamento', 'deslinde' => 'Deslinde', 'certificado' => 'Certificado médico'] as $campo => $texto): ?>
             <?= $carrera->$campo ? Html::a("$texto (PDF)", ArchivoHelper::url($carrera->$campo), ['class' => 'boton borde', 'target' => '_blank']) : '' ?>
         <?php endforeach ?>
@@ -179,6 +223,7 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
                 <?= Html::a($texto, $url, ['target' => '_blank', 'rel' => 'noopener']) ?>
             <?php endforeach ?>
         </p>
+        <?php if ($carrera->organizador): ?><p>Organiza <?= Html::encode($carrera->organizador) ?></p><?php endif ?>
         <p class="chico-texto"><?= Html::encode($carrera->nombre) ?> · <?= Html::a('Administrar', ['site/login']) ?></p>
         <p class="firma"><?= Html::a('&copy; G.E.R.M. Servicios En Informatica ' . date('Y'), 'https://germ1982.github.io/germweb/', ['target' => '_blank', 'rel' => 'noopener']) ?></p>
     </div>
