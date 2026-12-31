@@ -30,6 +30,9 @@ $inscribite = static fn (string $clase = '') => $carrera->link_inscripcion
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= Html::encode($carrera->nombre . ($fechaTexto ? " · $fechaTexto" : '')) ?></title>
+    <?php $icono = \app\helpers\IconoHelper::url($carrera->logo); ?>
+    <link rel="icon" href="<?= Html::encode($icono) ?>">
+    <link rel="apple-touch-icon" href="<?= Html::encode($icono) ?>">
     <meta name="description" content="<?= Html::encode($carrera->descripcion) ?>">
     <meta property="og:title" content="<?= Html::encode($carrera->nombre) ?>">
     <meta property="og:description" content="<?= Html::encode($carrera->lema) ?>">

@@ -15,6 +15,7 @@ $this->beginPage();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?= Html::csrfMetaTags() ?>
+    <link rel="icon" href="<?= Html::encode(\app\helpers\IconoHelper::url(\app\models\Carrera::actual()->logo)) ?>">
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
