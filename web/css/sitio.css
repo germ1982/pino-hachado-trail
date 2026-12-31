@@ -128,3 +128,7 @@ footer a:not(.boton) { color: var(--fondo); }
 .distancias .foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
 .descargas { display: flex; flex-wrap: wrap; gap: .8rem; }
 .estilo-neon .boton.borde { color: var(--acento); }
+
+.portada .logo, .marca img { border-radius: 50%; }
+.portada .logo { max-height: 130px; }
+.galeria img { aspect-ratio: 4 / 5; }
