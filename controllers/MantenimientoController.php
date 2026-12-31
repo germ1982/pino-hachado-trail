@@ -14,15 +14,8 @@ class MantenimientoController extends Controller
      */
     public function actionInstalar(string $clave = '')
     {
-        $env = parse_ini_file(Yii::getAlias('@app/.env'));
-
-        if (empty($env['MANTENIMIENTO_CLAVE']) || !hash_equals($env['MANTENIMIENTO_CLAVE'], $clave)) {
-            throw new NotFoundHttpException('No existe.');
-        }
-
+        $this->exigirClave($clave);
         $archivo = Yii::getAlias('@app/runtime/instalar.sql');
-        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
-        Yii::$app->response->headers->set('Content-Type', 'text/plain; charset=utf-8');
 
         if (Yii::$app->db->getTableSchema('carrera', true) !== null) {
             @unlink($archivo);
@@ -45,4 +38,23 @@ class MantenimientoController extends Controller
 
         return 'Base instalada.';
     }
-}
+
+    /** Carga las fotos que dejó "publicar.php --fotos". */
+    public function actionFotos(string $clave = '')
+    {
+        $this->exigirClave($clave);
+
+        return \app\helpers\CargaFotos::cargar(Yii::getAlias('@app/runtime/fotos'), Yii::getAlias('@webroot/uploads'));
+    }
+
+    private function exigirClave(string $clave): void
+    {
+        $env = parse_ini_file(Yii::getAlias('@app/.env'));
+
+        if (empty($env['MANTENIMIENTO_CLAVE']) || !hash_equals($env['MANTENIMIENTO_CLAVE'], $clave)) {
+            throw new NotFoundHttpException('No existe.');
+        }
+
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->set('Content-Type', 'text/plain; charset=utf-8');
+    }}

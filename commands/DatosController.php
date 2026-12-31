@@ -43,6 +43,14 @@ class DatosController extends Controller
         return ExitCode::OK;
     }
 
+    /** php yii datos/fotos datos/fotos. Carga las fotos listadas en fotos.json. */
+    public function actionFotos(string $carpeta)
+    {
+        $this->stdout(\app\helpers\CargaFotos::cargar($carpeta, dirname(__DIR__) . '/web/uploads') . "\n");
+
+        return ExitCode::OK;
+    }
+
     private function guardar($model): void
     {
         if (!$model->save()) {

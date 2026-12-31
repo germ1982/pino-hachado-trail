@@ -7,6 +7,7 @@
  *   php deploy/publicar.php --simular    muestra qué subiría, sin tocar nada
  *   php deploy/publicar.php --zip        arma deploy/sitio.zip para subir con el administrador de archivos
  *   php deploy/publicar.php --ya-subido  después del zip: registra lo subido y completa .env y base
+ *   php deploy/publicar.php --fotos      además sube datos/fotos y muestra el link que las carga
  *
  * - Los datos del sitio están en deploy/sitios.ini (no va al repositorio).
  * - Sube también vendor/ (correr antes: composer install --no-dev).
@@ -198,6 +199,18 @@ if (@ftp_size($ftp, $base . 'runtime/instalar.sql') >= 0) {
     $remoto = parse_ini_file($tmp);
     unlink($tmp);
     echo "Para instalar la base, abrí en el navegador:\n  {$s['url']}?r=mantenimiento/instalar&clave={$remoto['MANTENIMIENTO_CLAVE']}\n";
+}
+
+if (in_array('--fotos', $argv, true)) {
+    foreach (glob(RAIZ . '/datos/fotos/*.{jpg,png,webp,json}', GLOB_BRACE) as $foto) {
+        subir($ftp, $s, $foto, $base . 'runtime/fotos/' . basename($foto)) || salir('No se pudo subir ' . basename($foto));
+    }
+
+    $tmp = tempnam(sys_get_temp_dir(), 'env');
+    ftp_get($ftp, $tmp, $base . '.env', FTP_BINARY);
+    $remoto = parse_ini_file($tmp);
+    unlink($tmp);
+    echo "Para cargar las fotos, abrí en el navegador:\n  {$s['url']}?r=mantenimiento/fotos&clave={$remoto['MANTENIMIENTO_CLAVE']}\n";
 }
 
 ftp_close($ftp);
