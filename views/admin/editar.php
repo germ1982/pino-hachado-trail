@@ -13,6 +13,7 @@ $this->title = $model->isNewRecord ? 'Agregar' : 'Editar';
     <?= $form->field($model, 'descripcion')->textarea(['rows' => 3]) ?>
     <?= $form->field($model, 'desnivel')->input('number') ?>
     <?= $form->field($model, 'hora_largada')->input('time') ?>
+    <?= $form->field($model, 'precio')->input('number', ['min' => 0, 'step' => '0.01']) ?>
     <?php foreach (\app\models\Distancia::ARCHIVOS as $campo => $ancho): ?>
         <div class="mb-3">
             <label class="form-label" for="<?= $campo ?>"><?= Html::encode($model->getAttributeLabel($campo)) ?></label>

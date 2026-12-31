@@ -6,7 +6,7 @@ class m261231_000002_crear_inscripto extends Migration
 {
     public function safeUp()
     {
-        if ($this->db->getTableSchema('inscripto', true) !== null) {
+        if ($this->db->getTableSchema('inscripto', true) !== null || $this->db->getTableSchema('inscripcion', true) !== null) {
             return;
         }
 
