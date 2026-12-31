@@ -10,3 +10,4 @@
 /deploy/sitios.ini
 /deploy/estado.json
 /deploy/*.sql
+/deploy/*.zip
