@@ -43,6 +43,9 @@ $quitar = [];
         <?php endif ?>
     </div>
 <?php endforeach ?>
+<h2 class="h5 mt-4">Datos opcionales</h2>
+<p class="text-secondary">Lo que quede vacío no aparece en la página.</p>
+<?= \app\helpers\Campos::formulario($form, $model, Carrera::OPCIONALES) ?>
 <?= Html::submitButton('Guardar', ['class' => 'btn btn-success']) ?>
 <?php ActiveForm::end() ?>
 <?php \yii\web\YiiAsset::register($this) ?>

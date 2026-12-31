@@ -186,3 +186,11 @@ footer a:not(.boton) { color: var(--fondo); }
 .estilo-sendero .lugar h2, .estilo-sendero footer h2 { background-image: radial-gradient(30ch 100% at 50% 50%, color-mix(in srgb, var(--acento) 55%, #fff) 20%, var(--fondo) 75%); }
 .estilo-sendero .dos img, .estilo-sendero .galeria img { border: 1px solid color-mix(in srgb, var(--acento) 55%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--acento) 35%, transparent); transition: transform .3s; }
 .estilo-sendero .galeria a:hover img { transform: scale(1.04); }
+
+/* Datos opcionales de cada recorrido */
+.distancias dl { flex-wrap: wrap; gap: .8rem 1.6rem; }
+.distancias details.extra { margin: 1rem 0 0; padding: .6rem .8rem; }
+.distancias details .rotulo { font: inherit; font-weight: 600; color: inherit; }
+.circuito { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: 1rem; }
+.circuito img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.estilo-neon details.extra summary { color: var(--acento); }.distancias .descargas a { color: var(--acento); font-weight: 600; }

@@ -26,6 +26,15 @@ class Importador
         'email' => ['email', 'mail', 'correo', 'correoelectronico'],
         'distancia' => ['distancia', 'categoria', 'carrera', 'recorrido', 'modalidad'],
         'grupo' => ['agrupacion', 'escuela', 'equipo', 'team', 'runningteam', 'grupo', 'club'],
+        'fecha_nacimiento' => ['fechadenacimiento', 'fechanacimiento', 'nacimiento'],
+        'sexo' => ['sexo', 'genero', 'sexoparalacategoria'],
+        'localidad' => ['localidad', 'ciudad', 'procedencia'],
+        'grupo_sanguineo' => ['gruposanguineo', 'sangre'],
+        'obra_social' => ['obrasocial', 'seguro', 'obrasocialoseguro'],
+        'emergencia_nombre' => ['contactodeemergencia', 'contactoemergencia', 'emergencia'],
+        'emergencia_telefono' => ['telefonodeemergencia', 'telefonoemergencia'],
+        'dorsal' => ['dorsal', 'numerodedorsal'],
+        'talle' => ['talle', 'talleremera', 'tallederemera', 'remera'],
         'pagado' => ['pagado', 'monto', 'importe', 'montopagado', 'importepagado', 'pago'],
     ];
 
@@ -151,8 +160,20 @@ class Importador
                     'agrupacion_id' => Agrupacion::idPorNombre($f['grupo']),
                     'fecha' => date('Y-m-d'), 'precio' => $distancia->precio ?? null,
                 ]);
+                // Datos opcionales: se toma cada uno solo si el valor sirve
+                foreach (['dorsal', 'talle'] as $campo) {
+                    self::opcional($inscripcion, $campo, $f[$campo]);
+                }
+
                 $inscripcion->save(false);
 
+                foreach (array_keys(Persona::OPCIONALES) as $campo) {
+                    if ($persona->$campo === null) {
+                        self::opcional($persona, $campo, $campo === 'fecha_nacimiento' ? self::fecha($f[$campo]) : $f[$campo]);
+                    }
+                }
+
+                $persona->save(false);
                 if ($f['pagado'] !== '') {
                     $monto = self::monto($f['pagado']);
 
@@ -173,6 +194,44 @@ class Importador
         }
 
         return $resultado;
+    }
+
+    private static function opcional(\yii\db\ActiveRecord $modelo, string $campo, string $valor): void
+    {
+        if ($valor === '') {
+            return;
+        }
+
+        $def = $modelo::OPCIONALES[$campo];
+
+        if ($def[1] === 'lista') {
+            // "m", "masculino" o "l" valen igual que la opción de la lista
+            foreach ($def[2] as $opcion) {
+                if (mb_strtolower($valor) === mb_strtolower($opcion) || ($campo === 'sexo' && mb_strtolower($valor) === mb_strtolower(mb_substr($opcion, 0, 1)))) {
+                    $modelo->$campo = $opcion;
+                }
+            }
+
+            return;
+        }
+
+        $modelo->$campo = isset($def[2]) ? mb_substr($valor, 0, $def[2]) : $valor;
+    }
+
+    /** Acepta 31/12/1990, 1990-12-31 o el número con que Excel guarda las fechas. */
+    private static function fecha(string $texto): string
+    {
+        if (preg_match('#^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$#', $texto, $m)) {
+            [, $d, $mes, $a] = $m;
+        } elseif (preg_match('#^(\d{4})-(\d{1,2})-(\d{1,2})#', $texto, $m)) {
+            [, $a, $mes, $d] = $m;
+        } elseif (ctype_digit($texto) && $texto > 1000 && $texto < 80000) {
+            return gmdate('Y-m-d', ((int) $texto - 25569) * 86400);
+        } else {
+            return '';
+        }
+
+        return checkdate((int) $mes, (int) $d, (int) $a) ? sprintf('%04d-%02d-%02d', $a, $mes, $d) : '';
     }
 
     /** "$ 25.000,50" => 25000.5; null si no es un número. */

@@ -6,9 +6,18 @@ use yii\db\ActiveRecord;
 
 class Inscripcion extends ActiveRecord
 {
+    public const OPCIONALES = [
+        'dorsal' => ['Número de dorsal', 'corto', 10],
+        'talle' => ['Talle de remera', 'lista', ['XS', 'S', 'M', 'L', 'XL', 'XXL']],
+        'deslinde_firmado' => ['Firmó el deslinde', 'si'],
+        'apto_medico' => ['Presentó el certificado médico', 'si'],
+        'kit_entregado' => ['Kit entregado', 'si'],
+    ];
+
     public function rules()
     {
         return [
+            ...\app\helpers\Campos::reglas(self::OPCIONALES),
             [['distancia_id', 'precio', 'nota'], 'default', 'value' => null],
             [['fecha'], 'default', 'value' => date('Y-m-d')],
             [['distancia_id'], 'required', 'message' => 'Elegí la distancia.'],
@@ -22,7 +31,7 @@ class Inscripcion extends ActiveRecord
 
     public function attributeLabels()
     {
-        return ['distancia_id' => 'Distancia', 'fecha' => 'Fecha de inscripción', 'precio' => 'Precio ($, sin descuento)'];
+        return \app\helpers\Campos::etiquetas(self::OPCIONALES) + ['distancia_id' => 'Distancia', 'fecha' => 'Fecha de inscripción', 'precio' => 'Precio ($, sin descuento)'];
     }
 
     public function getPersona()

@@ -182,13 +182,16 @@ class InscriptoController extends Controller
             fputcsv($salida, $celdas, ';', '"', '');
         };
         $numero = static fn ($n) => $n === null ? '' : number_format((float) $n, 2, ',', '');
-        $fila(['Apellido', 'Nombre', 'DNI', 'Teléfono', 'Email', 'Distancia', 'Agrupación', 'Inscripción', 'Precio', 'Descuento %', 'A pagar', 'Pagado', 'Saldo', 'Nota']);
+        $fila(['Apellido', 'Nombre', 'DNI', 'Teléfono', 'Email', 'Distancia', 'Agrupación', 'Inscripción', 'Precio', 'Descuento %', 'A pagar', 'Pagado', 'Saldo', 'Nota',
+            ...array_column(Persona::OPCIONALES, 0), ...array_column(Inscripcion::OPCIONALES, 0)]);
 
         foreach ($this->filtrar(Inscripcion::liquidar(), $q, $distancia, $grupo, $estado) as $c) {
             $i = $c['inscripcion'];
             $p = $i->persona;
             $fila([$p->apellido, $p->nombre, $p->dni, $p->telefono, $p->email, $i->distancia->nombre ?? '', $i->agrupacion->nombre ?? 'Independiente', $i->fecha,
-                $numero($c['precio']), $numero($c['descuento']), $numero($c['a_pagar']), $numero($c['pagado']), $numero($c['saldo']), $i->nota]);
+                $numero($c['precio']), $numero($c['descuento']), $numero($c['a_pagar']), $numero($c['pagado']), $numero($c['saldo']), $i->nota,
+                ...array_map(static fn ($campo) => $p->$campo, array_keys(Persona::OPCIONALES)),
+                ...array_map(static fn ($campo, $def) => $def[1] === 'si' ? ($i->$campo ? 'Sí' : 'No') : $i->$campo, array_keys(Inscripcion::OPCIONALES), Inscripcion::OPCIONALES)]);
         }
 
         rewind($salida);
