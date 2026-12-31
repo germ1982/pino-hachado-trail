@@ -23,7 +23,8 @@ y seguir "Instalar" con otra base de datos.
 
 ## Traer mejoras del proyecto base a una carrera
 
-    git pull
+    git remote rename origin base    (una sola vez, al clonar)
+    git pull base main
 
 Las mejoras de código se hacen siempre en el proyecto base. En cada carrera solo cambian los datos,
 las imágenes y su archivo en datos/. Si hay tablas nuevas, después del pull: php yii migrate
