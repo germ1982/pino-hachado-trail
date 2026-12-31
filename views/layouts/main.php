@@ -29,6 +29,7 @@ $this->beginPage();
             <?= Html::a('Distancias', ['admin/lista', 'tipo' => 'distancia'], ['class' => 'btn btn-outline-light btn-sm']) ?>
             <?= Html::a('Info', ['admin/lista', 'tipo' => 'seccion'], ['class' => 'btn btn-outline-light btn-sm']) ?>
             <?= Html::a('Fotos', ['admin/fotos'], ['class' => 'btn btn-outline-light btn-sm']) ?>
+            <?= Html::a('Usuarios', ['admin/usuarios'], ['class' => 'btn btn-outline-light btn-sm']) ?>
             <?= Html::beginForm(['site/logout'], 'post', ['class' => 'ms-auto']) . Html::submitButton('Salir', ['class' => 'btn btn-link text-light']) . Html::endForm() ?>
         <?php endif ?>
     </div>
