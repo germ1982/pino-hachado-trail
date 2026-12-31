@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Manual de la web · Pino Hachado Trail</title>
+<style>
+@page { size: A4; margin: 16mm 15mm; }
+body { font: 10.5pt/1.5 'Segoe UI', sans-serif; color: #2f2c24; margin: 0; }
+h1 { font-size: 30pt; margin: 0; text-transform: uppercase; }
+h2 { font-size: 16pt; color: #b35f2a; border-bottom: 2px solid #b35f2a; padding-bottom: 3px; margin: 0 0 10px; }
+h3 { font-size: 12pt; margin: 14px 0 4px; }
+section { break-before: page; }
+img { display: block; max-width: 100%; max-height: 80mm; margin: 8px auto; border: 1px solid #ccc3ae; border-radius: 6px; break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; break-inside: avoid; }
+th, td { border: 1px solid #ccc3ae; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #ece3d0; }
+li { margin-bottom: 3px; }
+.nota { background: #ece3d0; border-left: 4px solid #b35f2a; padding: 8px 12px; break-inside: avoid; }
+.tapa { text-align: center; } .tapa img { max-height: 100mm; } img.corta { width: 135mm; object-fit: cover; object-position: top; } img[src$="panel.jpg"] { max-height: 90mm; }
+.mapa { display: flex; gap: 14px; align-items: flex-start; }
+.rama { flex: 1; border: 2px solid #b35f2a; border-radius: 10px; padding: 8px 12px; }
+.rama b { display: block; text-align: center; background: #2f2c24; color: #ece3d0; border-radius: 6px; padding: 4px; }
+.rama ul { padding-left: 16px; margin-bottom: 0; }
+.centro { text-align: center; font-weight: 600; margin: 6px 0 12px; }
+</style></head><body>
+
+<div class="tapa">
+<h1>Pino Hachado Trail</h1>
+<p>Manual de la web y del panel de control</p>
+<img src="img/publica.jpg" alt="Portada de la web">
+</div>
+<h2 style="margin-top:20px">Contenido</h2>
+<ol>
+<li>Mapa del sitio</li><li>Cómo entrar al panel</li><li>Primeros pasos</li><li>Inscriptos</li><li>Pagos</li><li>Promociones</li><li>Importar un listado</li>
+<li>Carrera</li><li>Aspecto</li><li>Distancias</li><li>Info para corredores</li><li>Fotos, sponsors y agrupaciones</li><li>Usuarios</li><li>Preguntas frecuentes</li>
+</ol>
+
+<section>
+<h2>1. Mapa del sitio</h2>
+<p class="centro">pinohachadotrail.rf.gd</p>
+<div class="mapa">
+<div class="rama"><b>Página pública (la ve cualquiera)</b><ul>
+<li>Portada: fotos, fecha, cuenta regresiva y botón Inscribite</li><li>Distancias</li><li>El lugar</li><li>Info: preguntas y descargas</li><li>Galería de fotos</li><li>Agrupaciones participantes</li><li>Sponsors</li><li>Contacto y redes</li><li>Enlace <em>Administrar</em> (al pie)</li></ul></div>
+<div class="rama"><b>Panel de control (con usuario y clave)</b><ul>
+<li>Inscriptos<ul><li>Ficha y pagos</li><li>Importar listado</li><li>Promociones</li><li>Planilla para Excel</li></ul></li>
+<li>Carrera</li><li>Aspecto</li><li>Distancias</li><li>Info</li><li>Fotos</li><li>Usuarios</li></ul></div>
+</div>
+<p class="nota">Los datos de los inscriptos, los pagos y los precios solo se ven dentro del panel. La página pública no los muestra.</p>
+
+<h2 style="margin-top:22px">2. Cómo entrar al panel</h2>
+<ol><li>Al pie de la página tocá <b>Administrar</b> (o entrá a <b>pinohachadotrail.rf.gd/web/index.php?r=site/login</b>).</li>
+<li>Escribí tu usuario y contraseña y tocá <b>Entrar</b>.</li><li>Al terminar, tocá <b>Salir</b>, sobre todo en una computadora ajena.</li></ol>
+<p>Después de 5 intentos fallidos hay que esperar 10 minutos.</p>
+<img src="img/panel.jpg" alt="Panel de control">
+</section>
+
+<section>
+<h2>3. Primeros pasos</h2>
+<ol><li><b>Distancias:</b> cargá el precio de cada una. Sin precio no se puede calcular la deuda.</li>
+<li><b>Carrera:</b> revisá fecha, hora, lugar, link de inscripción y contactos.</li>
+<li><b>Promociones:</b> revisá que el descuento vigente sea el correcto.</li>
+<li><b>Usuarios:</b> creá un usuario para cada persona que vaya a administrar.</li></ol>
+
+<h2 style="margin-top:22px">4. Inscriptos</h2>
+<p>La inscripción desde la página pública se hace en el sitio de cronometraje. Acá se llevan los inscriptos, a mano o importando un listado.</p>
+<img src="img/inscriptos.jpg" alt="Lista de inscriptos">
+<h3>Agregar uno</h3>
+<ol><li>Tocá <b>Agregar inscripto</b>.</li><li>Completá apellido y nombre. Conviene cargar el DNI para no duplicar personas.</li>
+<li>Elegí la distancia. En <b>Agrupación o escuela</b> escribí el nombre o elegí uno ya cargado; si lo dejás vacío queda como <b>Independiente</b>.</li>
+<li>El precio se toma de la distancia; se puede cambiar para un caso particular.</li><li>Tocá <b>Guardar</b>.</li></ol>
+<p class="nota">Escribí cada agrupación siempre igual (elegila de la lista). "Los Zorros" y "Zorros" cuentan como dos grupos distintos.</p>
+<h3>Buscar, filtrar y descargar</h3>
+<p>Se filtra por apellido, nombre o DNI, distancia, agrupación y estado (deben, pagado completo, saldo a favor, sin precio). <b>Bajar para Excel</b> descarga lo que está filtrado.</p>
+<p><b>Borrar</b> elimina la inscripción y sus pagos, y no se puede deshacer.</p>
+</section>
+
+<section>
+<h2>5. Pagos</h2>
+<p>En la lista tocá <b>Ver / cobrar</b>. Arriba de la ficha están el precio, el descuento, lo que hay que pagar y lo ya pagado.</p>
+<img src="img/ficha.jpg" alt="Ficha con pagos">
+<ol><li>El monto ya viene con el saldo; cambialo si es una seña o un pago parcial.</li><li>Elegí fecha y medio de pago, y si querés una nota.</li><li>Tocá <b>Cobrar</b>.</li></ol>
+<p>Se pueden registrar varios pagos. Si uno está mal, borralo y cargalo de nuevo.</p>
+<table><tr><th>Estado</th><th>Significa</th></tr>
+<tr><td>Debe $...</td><td>Falta pagar esa cantidad</td></tr><tr><td>Pagado</td><td>Está al día</td></tr>
+<tr><td>A favor $...</td><td>Pagó de más (por ejemplo, el descuento se activó después)</td></tr><tr><td>Sin precio</td><td>Falta cargar el precio en la distancia o en la ficha</td></tr></table>
+<p>El registro es solo para llevar las cuentas: la web no cobra ni mueve dinero.</p>
+</section>
+
+<section>
+<h2>6. Promociones</h2>
+<p>Desde Inscriptos, botón <b>Promociones</b>.</p>
+<img src="img/promos.jpg" alt="Promociones">
+<table><tr><th>Se aplica a</th><th>Cómo funciona</th></tr>
+<tr><td>Agrupaciones que junten cierta cantidad</td><td>Todos los de la agrupación tienen el descuento cuando llegan al mínimo. Vigente: <b>10% desde 10 inscriptos</b>.</td></tr>
+<tr><td>Corredores independientes</td><td>Quienes no tienen agrupación</td></tr><tr><td>Todos los inscriptos</td><td>Sin condición de grupo</td></tr></table>
+<ul><li>Con <b>Solo inscripciones hasta el</b> se arma una preventa.</li><li>Si corresponden varias, se aplica la de mayor descuento; no se suman.</li>
+<li>Para el mínimo se cuentan todos los inscriptos de la agrupación, hayan pagado o no.</li><li>Para suspender una sin borrarla, sacá la marca <b>Activa</b>.</li></ul>
+<p class="nota">Los cambios se aplican enseguida a las cuentas de todos, también de quienes ya pagaron.</p>
+</section>
+
+<section>
+<h2>7. Importar un listado</h2>
+<p>Desde Inscriptos, botón <b>Importar listado</b>. Acepta Excel (.xlsx), CSV o JSON, hasta 5 MB y 3000 filas.</p>
+<img class="corta" style="height:50mm" src="img/importar.jpg" alt="Importar">
+<ol><li>Bajá la <b>planilla de ejemplo</b> para ver el formato.</li><li>La primera fila debe tener los títulos: Apellido, Nombre, DNI, Teléfono, Email, Distancia, Agrupación, Pagado. Solo es obligatorio el apellido (o "Apellido y nombre").</li>
+<li>Elegí el archivo y tocá <b>Revisar</b>. Todavía no se carga nada.</li><li>Mirá <b>Van a entrar</b>, <b>Para revisar</b> y <b>No entran</b>.</li><li>Tocá <b>Confirmar e importar</b>.</li></ol>
+<ul><li>La distancia tiene que coincidir con las cargadas (por ejemplo 15K).</li><li>En Pagado va solo el número. Un "sí" no se entiende y se avisa.</li>
+<li>Quien ya está inscripto se saltea; no se pisa lo cargado.</li><li>En Excel se lee la primera hoja.</li></ul>
+</section>
+
+<section>
+<h2>8. Carrera</h2>
+<p>Los datos generales que muestra la página. Cambiá lo que haga falta y tocá <b>Guardar</b>.</p>
+<table><tr><th>Dato</th><th>Dónde se ve</th></tr>
+<tr><td>Nombre, lema, fecha, hora y lugar</td><td>Portada y cuenta regresiva</td></tr><tr><td>Descripción</td><td>Presentación</td></tr>
+<tr><td>Link de inscripción</td><td>Botones Inscribite</td></tr><tr><td>Instagram, Facebook, WhatsApp, email</td><td>Pie de página</td></tr>
+<tr><td>Título y texto del territorio, imagen</td><td>Sección El lugar</td></tr><tr><td>Logo y foto de portada</td><td>Menú y portada</td></tr>
+<tr><td>Reglamento, deslinde y certificado (PDF)</td><td>Descargas de la sección Info</td></tr></table>
+<p>Las imágenes pueden ser JPG, PNG o WEBP de hasta 12 MB; se achican solas.</p>
+
+<h2 style="margin-top:22px">9. Aspecto</h2>
+<img src="img/aspecto.jpg" alt="Aspecto">
+<ol><li>Elegí un <b>estilo</b>.</li><li>Elegí una <b>paleta de colores</b>, o ajustalos a mano.</li><li>Prendé o apagá los <b>rayos</b> de la portada.</li><li>Tocá <b>Guardar aspecto</b>. Abajo se ve cómo quedó.</li></ol>
+</section>
+
+<section>
+<h2>10. Distancias</h2>
+<p><b>Agregar</b> crea una; <b>Editar</b> la cambia; <b>Borrar</b> la elimina (sus inscriptos quedan sin distancia).</p>
+<p>Cada una tiene nombre (por ejemplo 15K), nombre del recorrido, descripción, desnivel, hora de largada, precio, foto, mapa o altimetría y orden. El precio solo se ve en el panel.</p>
+<p class="nota">Si cambiás el precio de una distancia, quienes ya están inscriptos conservan el que tenían. Para cambiar uno, editá su ficha.</p>
+
+<h2 style="margin-top:22px">11. Info para corredores</h2>
+<p>Los bloques desplegables de la página (material obligatorio, retiro de kits, horarios). Cada uno tiene título, texto, orden y la marca <b>visible</b> para mostrarlo u ocultarlo.</p>
+
+<h2 style="margin-top:22px">12. Fotos, sponsors y agrupaciones</h2>
+<img class="corta" style="height:30mm" src="img/fotos.jpg" alt="Fotos">
+<ol><li>Elegí el tipo: <b>galería</b>, <b>portada</b> (las fotos que van pasando arriba), <b>sponsor</b> o <b>agrupación</b>.</li>
+<li>Para sponsor o agrupación escribí el nombre.</li><li>Elegí una o varias imágenes y tocá <b>Subir</b>.</li></ol>
+<p>Las tarjetas de <em>Agrupaciones participantes</em> de la página se cargan acá. Son independientes de la agrupación que se anota en cada inscripto.</p>
+
+<h2 style="margin-top:22px">13. Usuarios</h2>
+<ul><li><b>Cambiar tu clave:</b> escribí la actual y la nueva dos veces (8 caracteres o más).</li><li><b>Crear un usuario:</b> nombre sin espacios y su clave.</li><li><b>Borrar:</b> podés borrar a otros, no a vos.</li></ul>
+<p class="nota">Todos los usuarios pueden hacer todo, incluso ver inscriptos y pagos. Creá solo los necesarios y no compartas claves.</p>
+</section>
+
+<section>
+<h2>14. Preguntas frecuentes</h2>
+<h3>Cambié algo y la página se ve igual</h3><p>Recargá con Ctrl+F5.</p>
+<h3>Alguien figura "Sin precio"</h3><p>Cargá el precio en la distancia (se aplica solo a quienes estaban sin precio) o escribilo en su ficha.</p>
+<h3>El descuento de una agrupación no aparece</h3><p>Revisá que la promoción esté activa y que todos tengan la agrupación escrita igual.</p>
+<h3>¿Se cargan solos los inscriptos del sitio de cronometraje?</h3><p>No. Pedí el listado y usá <b>Importar listado</b>.</p>
+<h3>Me olvidé la clave</h3><p>Otro usuario puede borrar el tuyo y crearlo de nuevo. Si no hay otro, avisá a quien administra la web (G.E.R.M. Servicios En Informática).</p>
+</section>
+</body></html>
