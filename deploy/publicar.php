@@ -1,0 +1,156 @@
+<?php
+
+/**
+ * Publica la web por FTP. Versión reducida del publicar.php de Altura Running.
+ *
+ *   php deploy/publicar.php              sube lo que cambió (la primera vez, todo)
+ *   php deploy/publicar.php --simular    muestra qué subiría, sin tocar nada
+ *
+ * - Los datos del sitio están en deploy/sitios.ini (no va al repositorio).
+ * - Sube también vendor/ (correr antes: composer install --no-dev).
+ * - Si el sitio no tiene .env lo arma; si lo tiene, no lo toca.
+ * - Nunca toca las fotos cargadas desde el sitio (web/uploads).
+ */
+
+if (PHP_SAPI !== 'cli') {
+    exit("Esto se corre desde la consola.\n");
+}
+
+const RAIZ = __DIR__ . '/..';
+
+const EXCLUIR = [
+    '#^(deploy|commands|datos|runtime|web/assets)/#', '#^\.git#', '#(^|/)\.gitignore$#', '#^\.env#',
+    '#^(README\.md|composer\.(json|lock)|yii|acceso-local\.txt)$#', '#^config/console\.php$#',
+    '#^web/uploads/(?!\.htaccess$)#',
+];
+
+const EXCLUIR_VENDOR = [
+    '#^vendor/yiisoft/yii2/messages/(?!es/)[^/]+/#', '#/(tests?|docs?|\.github)/#i', '#\.(md|markdown)$#i',
+];
+
+function salir(string $texto): never
+{
+    fwrite(STDERR, $texto . "\n");
+    exit(1);
+}
+
+$simular = in_array('--simular', $argv, true);
+$s = @parse_ini_file(__DIR__ . '/sitios.ini', false, INI_SCANNER_RAW)
+    ?: salir('Falta deploy/sitios.ini (copiá sitios.example.ini y completalo).');
+
+$lista = array_filter(explode("\n", (string) shell_exec('git -C ' . escapeshellarg(RAIZ) . ' ls-files')));
+$vendor = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(RAIZ . '/vendor', FilesystemIterator::SKIP_DOTS));
+
+foreach ($vendor as $f) {
+    $lista[] = 'vendor/' . str_replace('\\', '/', $vendor->getSubPathname());
+}
+
+$archivos = [];
+
+foreach ($lista as $r) {
+    $patrones = str_starts_with($r, 'vendor/') ? EXCLUIR_VENDOR : EXCLUIR;
+
+    if (array_filter($patrones, static fn ($p) => preg_match($p, $r)) || !is_file(RAIZ . "/$r")) {
+        continue;
+    }
+
+    $archivos[$r] = md5_file(RAIZ . "/$r");
+}
+
+$estado = __DIR__ . '/estado.json';
+$subidos = is_file($estado) ? json_decode(file_get_contents($estado), true) : [];
+$cambiados = array_diff_assoc($archivos, $subidos);
+echo count($archivos) . ' archivos, ' . count($cambiados) . " para subir.\n";
+
+if ($simular) {
+    exit(0);
+}
+
+foreach (['ftp_host', 'ftp_usuario', 'ftp_clave', 'ftp_carpeta', 'db_host', 'db_nombre', 'db_usuario', 'db_clave'] as $campo) {
+    empty($s[$campo]) && salir("Falta completar «{$campo}» en deploy/sitios.ini.");
+}
+
+$carpetas = [];
+
+function conectar(array $s): \FTP\Connection
+{
+    global $carpetas;
+    $carpetas = [];
+    $ftp = @ftp_connect($s['ftp_host'], 21, 30) ?: salir("No se pudo conectar a {$s['ftp_host']}.");
+    @ftp_login($ftp, $s['ftp_usuario'], $s['ftp_clave']) || salir('Usuario o contraseña de FTP incorrectos.');
+    ftp_pasv($ftp, true);
+
+    return $ftp;
+}
+
+function crearCarpetas(\FTP\Connection $ftp, string $carpeta): void
+{
+    global $carpetas;
+    $actual = '';
+
+    foreach (explode('/', trim($carpeta, '/')) as $parte) {
+        $actual .= '/' . $parte;
+
+        if (!isset($carpetas[$actual])) {
+            @ftp_mkdir($ftp, $actual); // si ya existe, falla sin problema
+            $carpetas[$actual] = true;
+        }
+    }
+}
+
+$ftp = conectar($s);
+$base = '/' . trim($s['ftp_carpeta'], '/') . '/';
+
+function subir(\FTP\Connection &$ftp, array $s, string $local, string $remoto): bool
+{
+    for ($intento = 1; $intento <= 4; $intento++) {
+        crearCarpetas($ftp, dirname($remoto));
+
+        if (@ftp_put($ftp, $remoto, $local, FTP_BINARY)) {
+            return true;
+        }
+
+        sleep($intento * 2); // InfinityFree a veces corta: se reconecta y reintenta
+        @ftp_close($ftp);
+        $ftp = conectar($s);
+    }
+
+    return false;
+}
+
+$n = 0;
+
+foreach ($cambiados as $ruta => $hash) {
+    subir($ftp, $s, RAIZ . '/' . $ruta, $base . $ruta)
+        || salir("No se pudo subir $ruta. Volvé a correr el script: sigue desde donde quedó.");
+    $subidos[$ruta] = $hash;
+
+    if (++$n % 25 === 0 || $n === count($cambiados)) {
+        file_put_contents($estado, json_encode($subidos));
+        echo "  $n/" . count($cambiados) . "\n";
+    }
+}
+
+crearCarpetas($ftp, $base . 'runtime');
+crearCarpetas($ftp, $base . 'web/assets');
+
+if (@ftp_size($ftp, $base . '.env') < 0) {
+    $env = '';
+
+    foreach ([
+        'DB_HOST' => $s['db_host'], 'DB_NAME' => $s['db_nombre'], 'DB_USERNAME' => $s['db_usuario'],
+        'DB_PASSWORD' => $s['db_clave'], 'DB_CHARSET' => 'utf8mb4', 'COOKIE_KEY' => bin2hex(random_bytes(24)),
+    ] as $clave => $valor) {
+        $env .= "$clave = \"$valor\"\n";
+    }
+
+    $tmp = tempnam(sys_get_temp_dir(), 'env');
+    file_put_contents($tmp, $env);
+    $ok = subir($ftp, $s, $tmp, $base . '.env');
+    unlink($tmp);
+    $ok || salir('No se pudo crear el .env del sitio.');
+    echo "Se creó el .env del sitio.\n";
+}
+
+ftp_close($ftp);
+echo "Publicado.\n";
