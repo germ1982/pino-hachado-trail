@@ -10,6 +10,7 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.
 
 // Mismo diseño que el panel de Altura Running: botones píldora con ícono animado.
 $secciones = [
+    ['Inscriptos', ['inscripto/index'], 'fa-users fa-bounce'],
     ['Carrera', ['admin/carrera'], 'fa-mountain fa-bounce'],
     ['Aspecto', ['admin/aspecto'], 'fa-palette fa-beat'],
     ['Distancias', ['admin/lista', 'tipo' => 'distancia'], 'fa-person-running fa-shake'],

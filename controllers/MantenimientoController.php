@@ -39,6 +39,18 @@ class MantenimientoController extends Controller
         return 'Base instalada.';
     }
 
+    /** Agrega las tablas nuevas a un sitio ya instalado, sin tocar lo cargado. */
+    public function actionActualizar(string $clave = '')
+    {
+        $this->exigirClave($clave);
+        require_once Yii::getAlias('@app/migrations/m261231_000002_crear_inscripto.php');
+        ob_start(); // la migración informa por pantalla lo que va haciendo
+        $ok = (new \m261231_000002_crear_inscripto())->up() !== false;
+        ob_end_clean();
+
+        return $ok ? 'Base actualizada.' : 'No se pudo actualizar la base.';
+    }
+
     /** Carga las fotos que dejó "publicar.php --fotos". */
     public function actionFotos(string $clave = '')
     {

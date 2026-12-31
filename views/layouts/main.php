@@ -13,6 +13,7 @@ $carrera = Carrera::actual();
 $css = Yii::getAlias('@web/css/panel.css') . '?v=' . filemtime(Yii::getAlias('@webroot/css/panel.css'));
 $menu = [
     'index' => ['Panel', ['admin/index']],
+    'inscripto' => ['Inscriptos', ['inscripto/index']],
     'carrera' => ['Carrera', ['admin/carrera']],
     'aspecto' => ['Aspecto', ['admin/aspecto']],
     'distancia' => ['Distancias', ['admin/lista', 'tipo' => 'distancia']],
@@ -20,7 +21,7 @@ $menu = [
     'fotos' => ['Fotos', ['admin/fotos']],
     'usuarios' => ['Usuarios', ['admin/usuarios']],
 ];
-$activo = Yii::$app->request->get('tipo', Yii::$app->controller->action->id);
+$activo = Yii::$app->controller->id === 'inscripto' ? 'inscripto' : Yii::$app->request->get('tipo', Yii::$app->controller->action->id);
 $this->beginPage();
 ?>
 <!DOCTYPE html>
