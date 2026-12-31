@@ -1,0 +1,24 @@
+{
+  "carrera": {
+    "nombre": "Carrera Trail",
+    "lema": "La montaña te está esperando",
+    "descripcion": "Una carrera para descubrir senderos, bosques y vistas que solo se conocen corriendo. Hay distancias para quienes recién empiezan y para quienes buscan un desafío grande.",
+    "fecha": "2027-06-20",
+    "hora": "09:00",
+    "lugar": "Ciudad, Provincia",
+    "link_inscripcion": "https://example.com/inscripcion",
+    "territorio_titulo": "El recorrido",
+    "territorio_texto": "Contá acá cómo es el lugar: el terreno, el paisaje, lo que se ve en el camino y por qué vale la pena correrlo."
+  },
+  "distancias": [
+    {"nombre": "8K", "titulo": "El primer paso", "descripcion": "Para animarse y conocer el trail.", "desnivel": 300, "hora_largada": "10:00"},
+    {"nombre": "15K", "titulo": "El bosque", "descripcion": "Equilibrio entre exigencia y disfrute.", "desnivel": 700, "hora_largada": "09:30"},
+    {"nombre": "30K", "titulo": "La cumbre", "descripcion": "El desafío mayor.", "desnivel": 1500, "hora_largada": "09:00"}
+  ],
+  "secciones": [
+    {"titulo": "Acreditación y entrega de kits", "texto": ""},
+    {"titulo": "Elementos obligatorios", "texto": ""},
+    {"titulo": "Dónde hospedarse", "texto": ""},
+    {"titulo": "Cómo llegar", "texto": ""}
+  ]
+}

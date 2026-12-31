@@ -1,0 +1,11 @@
+{
+    "name": "trail/generico",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "yiisoft/yii2": "~2.0.54",
+        "yiisoft/yii2-bootstrap5": "~2.0.2"
+    },
+    "config": { "allow-plugins": { "yiisoft/yii2-composer": true, "codeception/c3": true } },
+    "repositories": [ { "type": "composer", "url": "https://asset-packagist.org" } ]
+}

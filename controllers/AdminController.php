@@ -1,0 +1,182 @@
+<?php
+
+namespace app\controllers;
+
+use Yii;
+use app\helpers\ArchivoHelper;
+use app\models\Carrera;
+use app\models\Distancia;
+use app\models\Foto;
+use app\models\Seccion;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
+use yii\web\Controller;
+use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
+
+class AdminController extends Controller
+{
+    private const LISTAS = ['distancia' => Distancia::class, 'seccion' => Seccion::class];
+
+    public function behaviors()
+    {
+        return [
+            'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['@']]]],
+            'verbs' => ['class' => VerbFilter::class, 'actions' => ['borrar' => ['post'], 'borrar-foto' => ['post'], 'quitar-archivo' => ['post']]],
+        ];
+    }
+
+    public function actionCarrera()
+    {
+        $model = Carrera::actual();
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            $rechazados = [];
+            $viejos = [];
+
+            foreach (Carrera::ARCHIVOS as $campo => $ancho) {
+                $archivo = UploadedFile::getInstanceByName($campo);
+
+                if ($archivo === null) {
+                    continue;
+                }
+
+                $nombre = ArchivoHelper::guardar($archivo, $ancho);
+
+                if ($nombre === null) {
+                    $rechazados[] = $model->getAttributeLabel($campo);
+                    continue;
+                }
+
+                $viejos[] = $model->$campo;
+                $model->$campo = $nombre;
+            }
+
+            $model->save(false);
+            array_map([ArchivoHelper::class, 'borrar'], $viejos);
+            Yii::$app->session->setFlash('success', 'Datos guardados.');
+
+            if ($rechazados) {
+                Yii::$app->session->setFlash('warning', 'No se pudo subir: ' . implode(', ', $rechazados) . '. Usá JPG, PNG o WEBP (PDF para el reglamento) de hasta 12 MB.');
+            }
+
+            return $this->refresh();
+        }
+
+        return $this->render('carrera', ['model' => $model]);
+    }
+
+    public function actionQuitarArchivo(string $campo)
+    {
+        $model = Carrera::actual();
+
+        if (array_key_exists($campo, Carrera::ARCHIVOS) && !$model->isNewRecord) {
+            ArchivoHelper::borrar($model->$campo);
+            $model->updateAttributes([$campo => null]);
+        }
+
+        return $this->redirect(['carrera']);
+    }
+
+    public function actionLista(string $tipo)
+    {
+        $clase = $this->clase($tipo);
+
+        return $this->render('lista', [
+            'tipo' => $tipo,
+            'items' => $clase::find()->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
+        ]);
+    }
+
+    public function actionEditar(string $tipo, ?int $id = null)
+    {
+        $clase = $this->clase($tipo);
+        $model = $id === null ? new $clase() : $this->buscar($clase, $id);
+
+        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
+            $viejos = [];
+
+            foreach ($model instanceof Distancia ? Distancia::ARCHIVOS : [] as $campo => $ancho) {
+                $archivo = UploadedFile::getInstanceByName($campo);
+
+                if ($archivo === null) {
+                    continue;
+                }
+
+                $nombre = ArchivoHelper::guardar($archivo, $ancho);
+
+                if ($nombre === null) {
+                    Yii::$app->session->setFlash('warning', 'No se pudo subir una imagen. Usá JPG, PNG o WEBP de hasta 12 MB.');
+                    continue;
+                }
+
+                $viejos[] = $model->$campo;
+                $model->$campo = $nombre;
+            }
+
+            $model->save(false);
+            array_map([ArchivoHelper::class, 'borrar'], $viejos);
+            Yii::$app->session->setFlash('success', 'Guardado.');
+
+            return $this->redirect(['lista', 'tipo' => $tipo]);
+        }
+
+        return $this->render('editar', ['tipo' => $tipo, 'model' => $model]);
+    }
+
+    public function actionBorrar(string $tipo, int $id)
+    {
+        $model = $this->buscar($this->clase($tipo), $id);
+        $model->delete();
+
+        foreach ($model instanceof Distancia ? array_keys(Distancia::ARCHIVOS) : [] as $campo) {
+            ArchivoHelper::borrar($model->$campo);
+        }
+
+        return $this->redirect(['lista', 'tipo' => $tipo]);
+    }
+
+    public function actionFotos()
+    {
+        if (Yii::$app->request->isPost) {
+            $tipo = (string) Yii::$app->request->post('tipo');
+            $subidas = 0;
+            $total = 0;
+
+            foreach (UploadedFile::getInstancesByName('fotos') as $archivo) {
+                $total++;
+                $nombre = isset(Foto::TIPOS[$tipo]) ? ArchivoHelper::guardar($archivo, ['sponsor' => 600, 'portada' => 1920][$tipo] ?? 1280) : null;
+
+                if ($nombre !== null) {
+                    $foto = new Foto(['tipo' => $tipo, 'archivo' => $nombre]);
+                    $subidas += $foto->save() ? 1 : 0;
+                }
+            }
+
+            Yii::$app->session->setFlash($subidas === $total && $total > 0 ? 'success' : 'warning', "Se subieron $subidas de $total archivos.");
+
+            return $this->refresh();
+        }
+
+        return $this->render('fotos', ['fotos' => Foto::find()->orderBy(['tipo' => SORT_ASC, 'orden' => SORT_ASC, 'id' => SORT_ASC])->all()]);
+    }
+
+    public function actionBorrarFoto(int $id)
+    {
+        $foto = $this->buscar(Foto::class, $id);
+        ArchivoHelper::borrar($foto->archivo);
+        $foto->delete();
+
+        return $this->redirect(['fotos']);
+    }
+
+    private function clase(string $tipo): string
+    {
+        return self::LISTAS[$tipo] ?? throw new NotFoundHttpException('No existe.');
+    }
+
+    private function buscar(string $clase, int $id)
+    {
+        return $clase::findOne($id) ?? throw new NotFoundHttpException('No existe.');
+    }
+}

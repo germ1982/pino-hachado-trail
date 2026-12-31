@@ -1,0 +1,4 @@
+# Los archivos subidos solo se descargan, nunca se ejecutan.
+<FilesMatch "\.(php\d?|phtml|phar|cgi|pl)$">
+    Require all denied
+</FilesMatch>

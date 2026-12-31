@@ -1,0 +1,9 @@
+/vendor
+/.env
+/acceso-local.txt
+/runtime/*
+/web/assets/*
+/web/uploads/*
+!/web/uploads/.htaccess
+!/runtime/.gitignore
+!/web/assets/.gitignore
