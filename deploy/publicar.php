@@ -23,7 +23,7 @@ if (PHP_SAPI !== 'cli') {
 const RAIZ = __DIR__ . '/..';
 
 const EXCLUIR = [
-    '#^(deploy|commands|datos|runtime|web/assets)/#', '#^\.git#', '#(^|/)\.gitignore$#', '#^\.env#',
+    '#^(deploy|commands|datos|docs|runtime|web/assets)/#', '#^\.git#', '#(^|/)\.gitignore$#', '#^\.env#',
     '#^(README\.md|composer\.(json|lock)|yii|acceso-local\.txt)$#', '#^config/console\.php$#',
     '#^web/uploads/(?!\.htaccess$)#',
 ];
