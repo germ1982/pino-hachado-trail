@@ -5,6 +5,8 @@
  *
  *   php deploy/publicar.php              sube lo que cambió (la primera vez, todo)
  *   php deploy/publicar.php --simular    muestra qué subiría, sin tocar nada
+ *   php deploy/publicar.php --zip        arma deploy/sitio.zip para subir con el administrador de archivos
+ *   php deploy/publicar.php --ya-subido  después del zip: registra lo subido y completa .env y base
  *
  * - Los datos del sitio están en deploy/sitios.ini (no va al repositorio).
  * - Sube también vendor/ (correr antes: composer install --no-dev).
@@ -59,6 +61,26 @@ foreach ($lista as $r) {
 }
 
 $estado = __DIR__ . '/estado.json';
+
+if (in_array('--zip', $argv, true)) {
+    $destino = __DIR__ . '/sitio.zip';
+    @unlink($destino);
+    $zip = new ZipArchive();
+    $zip->open($destino, ZipArchive::CREATE) === true || salir('No se pudo crear el zip.');
+
+    foreach (array_keys($archivos) as $r) {
+        $zip->addFile(RAIZ . "/$r", $r);
+    }
+
+    $zip->close();
+    printf("deploy/sitio.zip: %d archivos, %.1f MB.\n", count($archivos), filesize($destino) / 1048576);
+    exit(0);
+}
+
+if (in_array('--ya-subido', $argv, true)) {
+    file_put_contents($estado, json_encode($archivos));
+}
+
 $subidos = is_file($estado) ? json_decode(file_get_contents($estado), true) : [];
 $cambiados = array_diff_assoc($archivos, $subidos);
 echo count($archivos) . ' archivos, ' . count($cambiados) . " para subir.\n";
