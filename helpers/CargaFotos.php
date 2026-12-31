@@ -55,6 +55,13 @@ class CargaFotos
             }
         }
 
+        foreach ($lista['ajustes'] ?? [] as $campo => [$antes, $despues]) {
+            if ((string) $carrera->$campo === (string) $antes) {
+                $carrera->updateAttributes([$campo => $despues]);
+                $puestas++;
+            }
+        }
+
         foreach ($lista['distancias'] ?? [] as $nombre => $foto) {
             if ($distancia = Distancia::findOne(['nombre' => $nombre])) {
                 $poner($distancia, 'foto', $foto);

@@ -18,7 +18,7 @@ class Carrera extends ActiveRecord
 
     /** clave => [nombre, color principal, color de acento, color de fondo] */
     public const ESTILOS = [
-        'sendero' => ['Sendero (tierra y bosque)', '#2b3a24', '#d9622b', '#f4efe3'],
+        'sendero' => ['Sendero (arena y óxido, con brillos)', '#2f2c24', '#b35f2a', '#ece3d0'],
         'neon' => ['Neón (oscuro, vidrio y brillos)', '#0f1216', '#29c4ff', '#1a1f26'],
         'clasico' => ['Clásico (Bootstrap)', '#212529', '#0d6efd', '#f8f9fa'],
         'atardecer' => ['Atardecer (cálido y redondeado)', '#3a1f4d', '#e8603c', '#fff4ec'],
