@@ -1,0 +1,29 @@
+{
+  "carrera": {
+    "nombre": "Pino Hachado Trail",
+    "estilo": "sendero",
+    "color_principal": "#2b3a24",
+    "color_acento": "#d9622b",
+    "color_fondo": "#f4efe3",
+    "lema": "La montaña te está esperando",
+    "descripcion": "Araucarias milenarias, senderos de montaña y piedra volcánica. Tres distancias para descubrir un mismo territorio.",
+    "fecha": "2027-01-10",
+    "lugar": "Pino Hachado, Neuquén",
+    "link_inscripcion": "https://cronometrajeinstantaneo.com/inscripciones/pino-hachado-trail",
+    "instagram": "https://www.instagram.com/pinohachadotrail/",
+    "territorio_titulo": "Un territorio volcánico",
+    "territorio_texto": "Acá el terreno no se repite: piedra volcánica, senderos de montaña, bosques de araucarias y sectores técnicos, con un paisaje que cambia en cada kilómetro.\n\nLos basaltos, columnas de roca que se formaron al enfriarse la lava, son parte del paisaje y de la identidad de la carrera."
+  },
+  "distancias": [
+    {"nombre": "7K", "titulo": "El primer paso", "descripcion": "Para empezar, animarse y descubrir el trail entre paisajes únicos.", "desnivel": 600},
+    {"nombre": "15K", "titulo": "El bosque", "descripcion": "El equilibrio entre exigencia, senderos y araucarias milenarias.", "desnivel": 1200},
+    {"nombre": "30K", "titulo": "La inmensidad", "descripcion": "El desafío mayor: más kilómetros, más montaña y la experiencia completa.", "desnivel": 1850}
+  ],
+  "secciones": [
+    {"titulo": "Horarios y lugar de largada", "texto": ""},
+    {"titulo": "Acreditación y entrega de kits", "texto": ""},
+    {"titulo": "Elementos obligatorios", "texto": ""},
+    {"titulo": "Dónde hospedarse", "texto": ""},
+    {"titulo": "Cómo llegar", "texto": ""}
+  ]
+}
