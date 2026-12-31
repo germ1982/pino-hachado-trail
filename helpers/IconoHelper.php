@@ -11,6 +11,11 @@ class IconoHelper
 
     public static function url(?string $logo): string
     {
+        // Si la carrera trae un ícono hecho a medida (por ejemplo, solo el isotipo del logo), manda ese.
+        if (is_file(Yii::getAlias('@webroot/img/icono-carrera.png'))) {
+            return Yii::getAlias('@web/img/icono-carrera.png');
+        }
+
         $porDefecto = Yii::getAlias('@web/img/icono.svg');
 
         if (!$logo) {
@@ -28,7 +33,7 @@ class IconoHelper
         return Yii::getAlias('@web/uploads/') . rawurlencode($nombre);
     }
 
-    private static function crear(string $origen, string $destino): bool
+    public static function crear(string $origen, string $destino): bool
     {
         $imagen = @imagecreatefromstring((string) @file_get_contents($origen));
 
