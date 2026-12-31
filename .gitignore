@@ -7,3 +7,6 @@
 !/web/uploads/.htaccess
 !/runtime/.gitignore
 !/web/assets/.gitignore
+/deploy/sitios.ini
+/deploy/estado.json
+/deploy/*.sql
