@@ -66,6 +66,16 @@ li { margin-bottom: 3px; }
 <li>Elegí la distancia. En <b>Agrupación o escuela</b> escribí el nombre o elegí uno ya cargado; si lo dejás vacío queda como <b>Independiente</b>.</li>
 <li>El precio se toma de la distancia; se puede cambiar para un caso particular.</li><li>Tocá <b>Guardar</b>.</li></ol>
 <p class="nota">Escribí cada agrupación siempre igual (elegila de la lista). "Los Zorros" y "Zorros" cuentan como dos grupos distintos.</p>
+<h3>Datos opcionales del corredor</h3>
+<p>En la ficha, tocá <b>Datos opcionales del corredor</b>. No hace falta completar ninguno.</p>
+<table><tr><th>Dato</th><th>Para qué sirve</th></tr>
+<tr><td>Fecha de nacimiento, sexo, localidad</td><td>Armar categorías y estadísticas</td></tr>
+<tr><td>Contacto y teléfono de emergencia, grupo sanguíneo, obra social o seguro</td><td>Tenerlos a mano el día de la carrera</td></tr>
+<tr><td>Número de dorsal y talle de remera</td><td>Armar los kits</td></tr>
+<tr><td>Deslinde firmado, certificado médico, kit entregado</td><td>Control en la acreditación</td></tr></table>
+<p class="nota">Son datos sensibles: se ven solo en el panel. Pedí únicamente los que vayan a usar y cuidá las planillas que descargues.</p>
+<p>Todos salen en la planilla de <b>Bajar para Excel</b>. Si una distancia tiene cupo, el resumen muestra inscriptos / cupo (no impide cargar más).</p>
+
 <h3>Buscar, filtrar y descargar</h3>
 <p>Se filtra por apellido, nombre o DNI, distancia, agrupación y estado (deben, pagado completo, saldo a favor, sin precio). <b>Bajar para Excel</b> descarga lo que está filtrado.</p>
 <p><b>Borrar</b> elimina la inscripción y sus pagos, y no se puede deshacer.</p>
@@ -102,7 +112,7 @@ li { margin-bottom: 3px; }
 <ol><li>Bajá la <b>planilla de ejemplo</b> para ver el formato.</li><li>La primera fila debe tener los títulos: Apellido, Nombre, DNI, Teléfono, Email, Distancia, Agrupación, Pagado. Solo es obligatorio el apellido (o "Apellido y nombre").</li>
 <li>Elegí el archivo y tocá <b>Revisar</b>. Todavía no se carga nada.</li><li>Mirá <b>Van a entrar</b>, <b>Para revisar</b> y <b>No entran</b>.</li><li>Tocá <b>Confirmar e importar</b>.</li></ol>
 <ul><li>La distancia tiene que coincidir con las cargadas (por ejemplo 15K).</li><li>En Pagado va solo el número. Un "sí" no se entiende y se avisa.</li>
-<li>Quien ya está inscripto se saltea; no se pisa lo cargado.</li><li>En Excel se lee la primera hoja.</li></ul>
+<li>Quien ya está inscripto se saltea; no se pisa lo cargado.</li><li>En Excel se lee la primera hoja.</li><li>También se reconocen estas columnas opcionales: Fecha de nacimiento, Sexo, Localidad, Grupo sanguíneo, Obra social, Contacto de emergencia, Teléfono de emergencia, Dorsal y Talle. Un valor que no se entienda queda vacío.</li></ul>
 </section>
 
 <section>
@@ -115,6 +125,15 @@ li { margin-bottom: 3px; }
 <tr><td>Reglamento, deslinde y certificado (PDF)</td><td>Descargas de la sección Info</td></tr></table>
 <p>Las imágenes pueden ser JPG, PNG o WEBP de hasta 12 MB; se achican solas.</p>
 
+<h3>Datos opcionales de la carrera</h3>
+<p>Están al final del mismo formulario. <b>Lo que quede vacío no aparece en la página.</b></p>
+<table><tr><th>Dato</th><th>Dónde se ve</th></tr>
+<tr><td>Cierre de inscripciones</td><td>Portada, debajo del botón (no cierra el link de inscripción)</td></tr>
+<tr><td>Cronograma, retiro de kits, cómo llegar, alojamiento y comida, asistencia y seguro, premios y categorías, devoluciones y suspensión</td><td>Un desplegable por cada uno en Info para corredores</td></tr>
+<tr><td>Link del punto de encuentro (Google Maps)</td><td>Botón "Cómo llegar (mapa)"</td></tr>
+<tr><td>Link de resultados</td><td>Botón "Resultados"; cargalo después de la carrera</td></tr>
+<tr><td>Organiza</td><td>Pie de página</td></tr></table>
+
 <h2 style="margin-top:22px">9. Aspecto</h2>
 <img src="img/aspecto.jpg" alt="Aspecto">
 <ol><li>Elegí un <b>estilo</b>.</li><li>Elegí una <b>paleta de colores</b>, o ajustalos a mano.</li><li>Prendé o apagá los <b>rayos</b> de la portada.</li><li>Tocá <b>Guardar aspecto</b>. Abajo se ve cómo quedó.</li></ol>
@@ -123,7 +142,7 @@ li { margin-bottom: 3px; }
 <section>
 <h2>10. Distancias</h2>
 <p><b>Agregar</b> crea una; <b>Editar</b> la cambia; <b>Borrar</b> la elimina (sus inscriptos quedan sin distancia).</p>
-<p>Cada una tiene nombre (por ejemplo 15K), nombre del recorrido, descripción, desnivel, hora de largada, precio, foto, mapa o altimetría y orden. El precio solo se ve en el panel.</p>
+<p>Cada una tiene nombre (por ejemplo 15K), nombre del recorrido, descripción, desnivel, hora de largada, precio, foto, mapa o altimetría y orden. El precio y el cupo solo se ven en el panel.</p>
 <p class="nota">Si cambiás el precio de una distancia, quienes ya están inscriptos conservan el que tenían. Para cambiar uno, editá su ficha.</p>
 
 <h3>Cargar la largada y el circuito de cada distancia</h3>
@@ -131,7 +150,16 @@ li { margin-bottom: 3px; }
 <li>Completá <b>Hora de largada</b>, <b>Nombre del recorrido</b>, <b>Descripción</b> (por dónde pasa, puestos de hidratación, tiempo límite) y <b>Desnivel</b>.</li>
 <li>En <b>Foto del recorrido</b> y en <b>Mapa o altimetría</b> elegí las imágenes (JPG, PNG o WEBP).</li>
 <li>Tocá <b>Guardar</b> y mirá la sección Distancias de la página.</li></ol>
-<p>La foto sale arriba de la tarjeta y el mapa se abre con el botón <b>Ver mapa y altimetría</b>. Entra una foto y un mapa por distancia; las demás fotos del circuito se suben en <b>Fotos → Galería</b>. La fecha y la hora generales de la carrera se cargan en <b>Carrera</b>.</p>
+<p>La <b>foto del recorrido</b> sale arriba de la tarjeta y el mapa se abre con <b>Ver mapa y altimetría</b>. La fecha y la hora generales se cargan en <b>Carrera</b>.</p>
+<h3>Más fotos del circuito y archivo GPX</h3>
+<ul><li>En <b>Más fotos del circuito</b> elegí varias a la vez; salen en miniatura en la tarjeta de esa distancia. Para sacar una, <b>Borrar</b> debajo de la miniatura.</li>
+<li>El <b>archivo GPX</b> (lo exportan los relojes, Strava o Wikiloc) aparece como <b>Bajar GPX</b>, para que cada corredor lo cargue en su reloj.</li></ul>
+<h3>Datos opcionales de la distancia</h3>
+<table><tr><th>Dato</th><th>Cómo se ve</th></tr>
+<tr><td>Distancia real (km), desnivel negativo, altura máxima, dificultad, tiempo límite y cortes, edad mínima</td><td>En la ficha de la tarjeta</td></tr>
+<tr><td>Lugar de largada y llegada, hidratación y asistencia, material obligatorio, premios</td><td>Desplegable "Más sobre este recorrido"</td></tr>
+<tr><td>Link del recorrido (Wikiloc, Strava)</td><td>Enlace "Ver recorrido"</td></tr>
+<tr><td>Cupo máximo</td><td>Solo en el panel</td></tr></table>
 
 <h2 style="margin-top:22px">11. Info para corredores</h2>
 <p>Los bloques desplegables de la página (material obligatorio, retiro de kits, horarios). Cada uno tiene título, texto, orden y la marca <b>visible</b> para mostrarlo u ocultarlo.</p>
